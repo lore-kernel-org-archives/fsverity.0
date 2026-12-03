@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796288734;
-	b=QlP1SR829dEiSg3nbYlZR83dZFMd2O0Dx6LrFOJDasxrSjmUrqYercEL2UbVL3K2p1PO
-	 c+mMiYIN38Eli3KX/zbkF5Axpj/z/tR4zGnC63XUrM71sNuhDexuVjpcHldF7aGtT026e
-	 5Om46I0OrMyadETOZssdxYAwQoQNNLGdmd7jg8JQB07amRWMY9eR/qwfvdpb79eXCi8hl
-	 261CXacbeePUq3xKHLEZ5ZLJtJdZ+QE6fpkSXF/Djavjg56/how3vLwENkpeENIn8FTCA
-	 ZZlD4MJOV7CoYnIvYki7L0xaeJbVfACK+WrHcry3+d8Tx7mxxN1wubnoP9hyPU8WsIw==
+	t=1796292073;
+	b=SuN4N/LSqiD3L11lkXdtdc7YVZB5wPdIxBQLxCGKHJuY7mceLq3xb7oEEydHSn1M0OIM
+	 A9NuwL/azgoSj2E3Jmabu3C5Z5Ouhctxpg05k1W6eYm2fk07Jy31AKEQqlLtqp5M112UD
+	 q5aPjL+bgP9tggwa4adN6yrYz21PqOjJya32JD7KiLakt4J1htz2euPDEnDs1eDHEZLeF
+	 kQzcrnYbv+IeOz6LwmYAOIUpqkcVqoOWwv3bjRplizSVX3RfB6rmn1lnFHzYyVbVjP1Ne
+	 AFGL44pMJNBz/VzI0KKHPqRW0XtNVWhZkOBEPJAjUTTX766MMLHwbxNzz6hhISd/IVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796288734;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796292073;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=YS/3CwYOkpe0wLrkcCv8Wv1EwXarHF0b0PaMUEvSblw=;
-	b=KqwdpnNzf6hfFaEKVFQWI+2N9YJAEL9vpyMJguhVuhPPn8pWnQvVl2Qic6uFRneSbl2b
-	 3ySo+POxHHuiut+MHZdkKpDO+UQkSX/1nj7eOzPNYebz12hnjPh4YTOifN3bcKwkYj9EQ
-	 9UD6fSEoNvDhOHbKil5Cs7ILtG3NAdOF9BYuUYPnkm3FiKUfeFABsSeYF7HqL/NkPe1FK
-	 ysT93QdwEtLDIGAf4W5uqJNIXfdvYxIAm/ptP1biKNwLGEMZy67nhNSuB2aSIDB9Dpsrh
-	 48+Z8OXWMGb/nMYm/Fm2zFPmUHWLnKbVdofF0niYhmU7I5wsXuSBe/tfIbfmSU1NpHg==
+	bh=3K/x1O/Z4YTvk/POjoqNiV/OW+mmfpaz2r5b4rd7HY0=;
+	b=dfypDKmVCB4w31UI+J3tpLOCaz3C3hIWciUqWoRK23gcnrvbX89DTanLdaGOITbn8hd+
+	 Tv8OWl/HeP6qI18tFOYZ7i/6wU++B8k3XgqKsenFrzPOJvwO7Gb5kmd0wLEALHohodePW
+	 OQjfWTcVEvdZLlXkz1ZkqFJfz2RinFSs1ioZyW9GnTSONMI89/sv+Y69HFX9cpFIknUZQ
+	 9r33iWup6O6HHWdW0mlE3BDH7Nwdr+NHTIAbAfwb8zgjsmzS1NdR94ajEb9/ziLfNBbfT
+	 llbxwt85HHhuIR4aOqCWmaZtPoJvOzFOdfgHGhoYfMyjqMJxpZVO9/OKXH588W9ORag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DX9buV0v;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RYQ5J1DU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C210606A322;
-	Thu,  3 Dec 2026 09:05:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2085A606A322;
+	Thu,  3 Dec 2026 10:01:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DX9buV0v
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B84A81F00896;
-	Thu,  3 Dec 2026 09:05:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RYQ5J1DU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52EDE1F000C1;
+	Thu,  3 Dec 2026 10:01:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796288734;
-	bh=YS/3CwYOkpe0wLrkcCv8Wv1EwXarHF0b0PaMUEvSblw=;
+	s=k20260515; t=1796292073;
+	bh=3K/x1O/Z4YTvk/POjoqNiV/OW+mmfpaz2r5b4rd7HY0=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=DX9buV0vgyvAjI5G1biAPEGiwr0MBm9w2/X/Ar5JNhNpCbWc8A6NsSzDYQyXMd5BR
-	 UQB+s+gjrclikwb82IRsuIP4kIq865Ga4hPdENTpJkLIafJo97xb3DtNguDl4tqjws
-	 +26cojnxcjZ4OV/bxMoWDMpdqnQ4Ts3lHLgQ+RNg5h3K2MCT3xKjjcnJ3isFdrH29B
-	 w2T5JNEaFs7ywuUukg/2R7UNUcojIgcN4N7nSTkzUOuKJIRzhm4fgNwOny1C1G53bd
-	 a5muCyj5AisULCxoyQ1CIJJwJKKGMHlvJOhxrV3jTG3A+mYhTcJ6uov2tYadAjGE8G
-	 T3PX6riu2nHHg==
-Date: Thu, 3 Dec 2026 10:05:29 +0100
+	b=RYQ5J1DUaclp6aN+3mr7ddBcR9e2ktrnE0ZbCg8kMICLl5cOnjDZjznljT5UgEphr
+	 sAXlCSFIzv6O4c0StBLM7/GbbDgdZlFsL1jk20hp3MggGn/XStQHgE7Xg4++MjuZ0n
+	 ACvHxiVRGG0Jna/YtTI3Gch0trHtknOwUmb7ndETQnlTbQ04S2+z6Q4zetZvFX+Aq4
+	 9aaJo0RW94klMBF3d5qWSJkHLGK0gmEfd4/kHG8BShmkxuN+qyPiIrFiXuWEBD41qy
+	 QYPyx6OChXbcBRPff5WwNjKa/22W1XXyJB+Zb702grGjHRX1FlmRxTMH9jknYNQhEn
+	 R4o8+y8eZ7zbg==
+Date: Thu, 3 Dec 2026 11:01:08 +0100
 From: Andrey Albershteyn <aalbersh@kernel.org>
-To: Eric Biggers <ebiggers@kernel.org>
-Cc: fsdevel <linux-fsdevel@vger.kernel.org>, 
-	linux-ext4 <linux-ext4@vger.kernel.org>, linux-btrfs <linux-btrfs@vger.kernel.org>, 
-	linux-f2fs <linux-f2fs-devel@lists.sourceforge.net>, Christoph Hellwig <hch@lst.de>, Carlos Maiolino <cem@kernel.org>, 
-	fsverity <fsverity@lists.linux.dev>, linux-xfs <linux-xfs@vger.kernel.org>, 
-	Christian Brauner <brauner@kernel.org>, david@fromorbit.com
-Subject: Re: [PATCH v20 04/23] fs,fsverity: reject S_APPEND on fsverity inodes
-Message-ID: <axEsWBu5XBlanPOI@aalbersh-thinkpadx1carbongen13.rmtcz.csb>
+To: sashiko-reviews@lists.linux.dev
+Cc: Andrey Albershteyn via Linux-f2fs-devel <linux-f2fs-devel@lists.sourceforge.net>, 
+	linux-ext4 <linux-ext4@vger.kernel.org>, Eric Biggers <ebiggers@kernel.org>, 
+	Christoph Hellwig <hch@lst.de>, Carlos Maiolino <cem@kernel.org>, 
+	fsverity <fsverity@lists.linux.dev>, david@fromorbit.com, Christian Brauner <brauner@kernel.org>, 
+	"Darrick J. Wong" <djwong@kernel.org>, dsterba@suse.cz, tytso@mit.edu
+Subject: Re: [f2fs-dev] [PATCH v20 23/23] xfs: enable ro-compat fs-verity flag
+Message-ID: <axE4jOJwUJY5qJfA@aalbersh-thinkpadx1carbongen13.rmtcz.csb>
 References: <20261202165653.767961-1-aalbersh@kernel.org>
- <20261202165653.767961-5-aalbersh@kernel.org>
- <20261203000530.GE338490@google.com>
+ <20261202165653.767961-24-aalbersh@kernel.org>
+ <sashiko-outbox-246316@kernel.org>
 X-Mailing-List: fsverity@lists.linux.dev
 List-Id: <fsverity.lists.linux.dev>
 List-Post: <mailto:fsverity@lists.linux.dev>
@@ -63,57 +63,74 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261203000530.GE338490@google.com>
+In-Reply-To: <sashiko-outbox-246316@kernel.org>
 
-On 2026-12-03 00:05:30, Eric Biggers wrote:
-> On Wed, Dec 02, 2026 at 05:56:34PM +0100, Andrey Albershteyn wrote:
-> > fs-verity rejects enabling fsverity on append only files. However, there
-> > are two cases when FS_IOC_SETFLAGS can turn inode append only.
-> > 
-> > The first one is right before the lock is taken in the enable_verity(),
-> > making original check useless.
-> > 
-> > The second one is after lock in enable_verity() is unlocked, therefore,
-> > when merkle tree is being build and after fs-verity inode is sealed.
-> > This one is not critical, it just sets incompatible flags on inode but
-> > append-only inode will not get any writes anyway.
-> > 
-> > Fix it by checking S_APPEND again under the lock, serializing this with
-> > vfs_fileattr_set() and reject S_APPEND on fsverity inodes.
-> > 
-> > Fixes: 3fda4c617e84 ("fs-verity: implement FS_IOC_ENABLE_VERITY ioctl")
-> > Signed-off-by: Andrey Albershteyn <aalbersh@kernel.org>
+On 2026-12-02 17:17:35, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [High] xfs: XFS_SB_FEAT_RO_COMPAT_VERITY enabled when CONFIG_FS_VERITY
+>   is unset
+> - [Medium] xfs: missing XFS_SICK_INO_FSVERITY clearing in xchk_inode()
+>   and repair
+> --
 > 
-> Does this patch solve an actual problem?  It is not mentioned.
+> commit 5ecf493df61beb05b9242fc3c51aecbbc49d52d6
+> Author: Andrey Albershteyn <aalbersh@kernel.org>
 > 
-> Setting the append-only flag on an inode has never caused writes to
-> already-open fds to be restricted to the end of the file.  Similarly,
-> append-only files can be truncated, unlinked, hardlinked, or have holes
-> punched in them if the syscalls were already in progress -- even though
-> those are operations that the append-only flag normally prevents.
+> xfs: enable ro-compat fs-verity flag
+> 
+> This commit adds XFS_SB_FEAT_RO_COMPAT_VERITY to XFS_SB_FEAT_RO_COMPAT_ALL
+> so that filesystems with the fs-verity ro-compat feature flag can be
+> mounted read-write.
+> 
+> > diff --git a/fs/xfs/libxfs/xfs_format.h b/fs/xfs/libxfs/xfs_format.h
+> > index 2cb375bdbd76b..16d6e8931df06 100644
+> > --- a/fs/xfs/libxfs/xfs_format.h
+> > +++ b/fs/xfs/libxfs/xfs_format.h
+> > @@ -378,8 +378,9 @@ xfs_sb_has_compat_feature(
+> >  #define XFS_SB_FEAT_RO_COMPAT_ALL \
+> >  		(XFS_SB_FEAT_RO_COMPAT_FINOBT | \
+> >  		 XFS_SB_FEAT_RO_COMPAT_RMAPBT | \
+> > -		 XFS_SB_FEAT_RO_COMPAT_REFLINK| \
+> > -		 XFS_SB_FEAT_RO_COMPAT_INOBTCNT)
+> > +		 XFS_SB_FEAT_RO_COMPAT_REFLINK | \
+> > +		 XFS_SB_FEAT_RO_COMPAT_INOBTCNT | \
+> > +		 XFS_SB_FEAT_RO_COMPAT_VERITY)
+> >  #define XFS_SB_FEAT_RO_COMPAT_UNKNOWN	~XFS_SB_FEAT_RO_COMPAT_ALL
+> >  static inline bool
+> >  xfs_sb_has_ro_compat_feature(
+> 
+> [Severity: High]
+> As reported by Christoph Hellwig on v18 [1], should
+> XFS_SB_FEAT_RO_COMPAT_VERITY be excluded from XFS_SB_FEAT_RO_COMPAT_ALL when
+> CONFIG_FS_VERITY is disabled?
+> 
+> Allowing read-write mounts on a !CONFIG_FS_VERITY kernel lets online scrub
+> and repair run with fsverity_active() stubbed out to false, and
+> xrep_dinode_flags() skips clearing XFS_DIFLAG2_VERITY on realtime or zoned
+> inodes because of its IS_ENABLED(CONFIG_FS_VERITY) guard:
+> 
+> fs/xfs/scrub/inode_repair.c:xrep_dinode_flags() {
+> 	...
+> 	if (IS_ENABLED(CONFIG_FS_VERITY) &&
+> 	    (flags & XFS_DIFLAG_REALTIME) && (flags2 & XFS_DIFLAG2_VERITY) &&
+> 	    (xfs_has_zoned(mp) || mp->m_sb.sb_rextsize > 1)) {
+> 		flags2 &= ~XFS_DIFLAG2_VERITY;
+> 		if (xfs_has_verity(mp) && S_ISREG(mode))
+> 			ri->zap_verity = true;
+> 	}
+> 	...
+> }
+> 
+> Because xfs_dinode_verify() rejects that flag combination whenever
+> xfs_has_verity(mp) is true, xrep_dinode_core() logs and commits an inode
+> buffer that trips the write verifier and shuts down the filesystem.
 
-ah didn't know about that, yeah, then lockless check is fine
+Right, I wanted to still leave it mountable RW as these fsverity
+inodes will not be possible to open, but sashiko correct here that
+it will not work with xfs_repair.
 
-> 
-> The lockless check of IS_APPEND() in fsverity_ioctl_enable() seems
-> consistent with that.  It's considered an operation that's blocked by
-> append-only, but it's accepted that it could occur anyway if it happens
-> to be ongoing at the same time the append-only flag is set.
-> 
-> I assume LLMs don't like the existence of the race, and this is why you
-> added this patch.  However, I don't think it makes much sense to change
-> here unless we commit to also change all the instances in the VFS (which
-> are for much more common file operations than enabling verity).
-> 
-> Also note that if someone does have the append-only flag set on an
-> fsverity file already (which was possible before, by setting the flag
-> afterwards), then this commit breaks the usual FS_IOC_GETFLAGS +
-> FS_IOC_SETFLAGS sequence for changing unrelated flags on such files.
-
-Right. Anyway, without write IO on already sealed inodes this flag
-is harmless I suppose.
-
-I will drop this patch.
+I will make it RO without CONFIG_FS_VERITY.
 
 -- 
 - Andrey
