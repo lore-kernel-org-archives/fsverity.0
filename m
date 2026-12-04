@@ -1,57 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796307470;
-	b=ecERBMTx+RI2lMSHFI684kWh961ASyOJ1FE4Pbsf/R6i+LyusYHtRRRROUTKkGGU/+V/
-	 rFVTSef2F4OuXxttZbQ3wKeFnHyLvu6OM+K2xn3dc7vAFi2D5jMDRBcree7nJy4J12xba
-	 M1VU6ZLXFGB9I/wuMZgLOtwOA99WhRnKE41jCBtfw5cu7FCF/DX1dXgm67QH8BvGVQI7E
-	 IZvKAxKTqmGGUxKjFHbgiM29lWEiXvDk//Dkpu8xBQ7kE0Kv4tdcYiQJ0pTKVws7LpY4U
-	 ++A5oBAGtVfG0ew7TTEy0J+izPws7aU/WKAI9l0NdyQA5CuoPBYVa+lyW/LAeFScpcw==
+	t=1796373100;
+	b=l1j6Gz7mPlK6Bbp5ev1flpQpH6cjuxsVAK7NXpV3ozx1GauR0SAUQBEn206sXAnUMB/J
+	 ORPDR5tb5wPyw+f7ZNbZXnxcPDTpoHTYMQgAIZDShjT2LDBoTmxLiTRSJkqU/nY8Ii3gx
+	 3wLW1AOU+4WMhr/ZqIVrPAlXzXQxp5ejkFETrDKyPqLbWwmdyZlqZ6a6ouPw2Rwz9cQbF
+	 syI9w9NrX4OMOT0g/uk618H3z1GyR7M0/Or7nEl4nLKo6/4TZ4BU9+Tcls0HEtmypFhIa
+	 O6SYqxmTECwtw0zIphisfNuZP1t23H0xeD5hiIDy+gBirkoghNKk7lgxlMhv2cAhO6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796307470;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=g1JzTWVsOm5xkg5gaemBxk/enGQwy+ndNZKFzXhkVSw=;
-	b=3uT3Ih8m0V/ULMfWOFslaTRdWfa0X1JGPWSpXEf/J+MG90DC2MoZ4iTaSQQNzhFMvVus
-	 pfOzJVRUtAWC6rYl2MISIpdWyl2VwhYJvrOyZ/KVXvq55H6NAwA5YTsJntjLPCs+82nMH
-	 sbVjwWbe6DoKqAJC1H2ti8wX8cBs1G/hQHI5Jtt9MXDfCJVXpHVBnSi2GVNt7KbZx3wX4
-	 IdBXiAFZmckXY2VK49KDM2zHbWj6n+RF/lCjU7PW3vUNhtSeuACGrz0eoi8lKVeYDs/BB
-	 GLoR54pOte3sAAJ3WQu0F2OHbg2PQvRY6j3O3mAxzwKKg5kp0U0TLbOXEM39ElQO7Nw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796373100;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
+	bh=M7NmYC/Iylm9myghHwqILim55SAUt9QrM+UZYk0eJlw=;
+	b=OiXHrvsxrujIKsHlf1GAZsRIi5n6IG6Km7O47+8ndTn2D7jq7snn1FC1I8FXrJAk6J13
+	 fDon3boq/ifThYfC66/tNWCuD35TTce1lB0vbOwaDL7DPJMULnFEsJSrcwXXK326IoHpQ
+	 PZXc3ArBEH3wfjuu5iNBZInxO0haziZo2soEpJdAoHlhp7g86sSxZQw9yqaLs/YGFs5Tq
+	 t0BBujY+PNpaFK5mBXldkCNf/F1/IY+Gsej1fnYMnd7QwQrTCU1WIreTwhT6uOTiY+1Dr
+	 QFxouvni/Uz0NVNaoHKUelzWaNOscaGB1XPeXuVMU9FbEJPfu2vKeLn7p8ReOcW3zYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mlq2GB71;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=lst.de;
+	spf=pass smtp.mailfrom=lst.de;
+	arc=none smtp.remote-ip=213.95.11.211
+Received: from verein.lst.de (verein.lst.de [213.95.11.211])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B0FF606A322;
-	Thu,  3 Dec 2026 14:17:49 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mlq2GB71
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66B8F1F00896;
-	Thu,  3 Dec 2026 14:17:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796307469;
-	bh=g1JzTWVsOm5xkg5gaemBxk/enGQwy+ndNZKFzXhkVSw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=mlq2GB71nhjNcxe/A0DTQ48fPAcIFvdxvBmJ2ShLI43iq9cKwl5nrrnhpy8E/2eLz
-	 ywbV4pJJ8fDwO8rCE3ZgnHvhI3TercKq4QAkPn5GP9ImzXRR7gmta43OPPTFosdsTk
-	 FpEWbNVkZpunGizNvvmvwN6MgP3vzh+0FEYFIqgKLODT+YqpEWmHOBth8245hlmItc
-	 M1f+kjCk8aR8kW5gyeB/mj0pBvy0RyL7PIVj89M/fMsYQv5dTPyJOHwS1yoKoBF2Z8
-	 CXbeKVdYYviynml5STByEkNQf+qesjIup8pwvj/4SF5ENAZNIatShvBjnp3Q2RUqv8
-	 kR+pr1Z7ZyfGw==
-Date: Thu, 3 Dec 2026 15:17:44 +0100
-From: Andrey Albershteyn <aalbersh@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: Andrey Albershteyn via Linux-f2fs-devel <linux-f2fs-devel@lists.sourceforge.net>, 
-	linux-ext4 <linux-ext4@vger.kernel.org>, Eric Biggers <ebiggers@kernel.org>, 
-	Christoph Hellwig <hch@lst.de>, Carlos Maiolino <cem@kernel.org>, 
-	fsverity <fsverity@lists.linux.dev>, david@fromorbit.com, Christian Brauner <brauner@kernel.org>, 
-	dsterba@suse.cz, tytso@mit.edu
-Subject: Re: [f2fs-dev] [PATCH v20 17/23] xfs: add fs-verity support
-Message-ID: <axF5hmP32D5lXD28@aalbersh-thinkpadx1carbongen13.rmtcz.csb>
-References: <20261202165653.767961-1-aalbersh@kernel.org>
- <20261202165653.767961-18-aalbersh@kernel.org>
- <sashiko-outbox-246390@kernel.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CC71606A33B
+	for <fsverity@lists.linux.dev>; Fri,  4 Dec 2026 08:31:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CC71606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
+Received: by verein.lst.de (Postfix, from userid 2407)
+	id DF06168B05; Fri,  4 Dec 2026 09:31:35 +0100 (CET)
+Date: Fri, 4 Dec 2026 09:31:35 +0100
+From: Christoph Hellwig <hch@lst.de>
+To: Andrey Albershteyn <aalbersh@kernel.org>
+Cc: fsdevel <linux-fsdevel@vger.kernel.org>,
+	linux-ext4 <linux-ext4@vger.kernel.org>,
+	linux-btrfs <linux-btrfs@vger.kernel.org>,
+	linux-f2fs <linux-f2fs-devel@lists.sourceforge.net>,
+	Eric Biggers <ebiggers@kernel.org>, Christoph Hellwig <hch@lst.de>,
+	Carlos Maiolino <cem@kernel.org>,
+	fsverity <fsverity@lists.linux.dev>,
+	linux-xfs <linux-xfs@vger.kernel.org>,
+	Christian Brauner <brauner@kernel.org>, david@fromorbit.com
+Subject: Re: [PATCH v20 05/23] iomap: use fsverity_is_building() to check
+ for fsverity IO
+Message-ID: <20261204083135.GA18079@lst.de>
+References: <20261202165653.767961-1-aalbersh@kernel.org> <20261202165653.767961-6-aalbersh@kernel.org>
 X-Mailing-List: fsverity@lists.linux.dev
 List-Id: <fsverity.lists.linux.dev>
 List-Post: <mailto:fsverity@lists.linux.dev>
@@ -63,45 +57,10 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-246390@kernel.org>
+In-Reply-To: <20261202165653.767961-6-aalbersh@kernel.org>
+User-Agent: Mutt/1.5.17 (2007-11-01)
 
-On 2026-12-02 17:49:12, sashiko-bot@kernel.org wrote:
-> [Severity: High]
-> Is it safe to call iomap_fsverity_write() here without holding
-> XFS_IOLOCK_EXCL?
-> 
-> enable_verity() drops inode_lock() across build_merkle_tree(), and
-> deny_write_access() only blocks FMODE_WRITE opens.  Other XFS paths rely
-> on XFS_IOLOCK_EXCL | XFS_MMAPLOCK_EXCL to serialize against buffered writes
-> and do not check fsverity_is_building(), including background blockgc
-> (xfs_inode_free_cowblocks()), O_RDONLY ioctls (FS_IOC_FSSETXATTR, FICLONE,
-> FIDEDUPERANGE), and path-based file_setattr():
-> 
-> CPU0                                  CPU1
-> enable_verity()
->   build_merkle_tree()
->     xfs_fsverity_write_merkle()
->       iomap_fsverity_write()
->         xfs_buffered_write_iomap_begin()
->           /* allocates COW delalloc */
->         iomap_write_begin()
->           xfs_iomap_valid()
->                                       xfs_inode_free_cowblocks()
->                                         xfs_ilock(ip, XFS_IOLOCK_EXCL |
->                                                       XFS_MMAPLOCK_EXCL)
->                                         xfs_reflink_cancel_cow_range()
->                                           /* cancels COW delalloc */
->                                         xfs_iunlock(...)
->         iomap_write_end()
->           /* dirties folio over canceled reservation;
->              writeback maps a hole and drops the Merkle block */
-> 
-> Acquiring XFS_IOLOCK_EXCL around iomap_fsverity_write() (or checking
-> fsverity_is_building() in the racing paths) would prevent concurrent COW
-> block freeing, reflink remapping, and fileattr changes from racing with
-> Merkle tree writes.
+Looks good:
 
-I will add fsverity_is_building() guards for these cases.
+Reviewed-by: Christoph Hellwig <hch@lst.de>
 
--- 
-- Andrey
