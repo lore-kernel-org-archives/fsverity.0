@@ -1,63 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796663529;
-	b=NBDiHgCewmGA7iP6vtDIqOQhxkPxy4uplaRC6t3i44759J2TmR8yf0F58BGX+Cg0r1bi
-	 kgs0NHmO6QFAp6mQ6Nyq2+h0Sa3xTpOF0OeDpJFs6jWIwjMXm2pZbqC5tJ5BSv27UYCbD
-	 E2ASjOEChNcDe8zbDTuz+XDQQ8dOpGasLocqy6dzv13X6w28cji3nbOEXx+ANt0Arbe0N
-	 Qtm56ssyWwPmat0++krVyKQ5YmaFan/UvAs4aaLV7z+QNp5KaTOtyyWYNLM/Wl8uDj49Y
-	 wfmMKy6HguO3mYCsp5HY09oN9hK4eNge0wbJ8dIIKtMwA5ych5c7ZpNS+iyDjK16TxA==
+	t=1796668772;
+	b=MCO9cX7mjfBy8lhsU6E7Y/1Ctk1igTY+Dzq20XtTxwz9MOfrNMKAWZc8Dps32Irh5hC8
+	 MOnlKhnLpPk+k9lBaKR8bM2kbO0aoDEyxDPdRQJsuzB0jtiPurE6jPeqTizZV1rwF19Oh
+	 bcDF+goMEVp/OOw5B2H71vIv5s43xFR/XJyTviFA4QzQS1z883B9o3wiwJNloeqFC52HR
+	 NT1jC6wAtULE7gP2gtZV36kZCRS8lMAsmCS7io+RlYbBzHubpFZY/assHqLZDfyObYG2C
+	 8jbHUkYIC1pltIqmDWAIRcEwQNw0+U7f8Pf1+Q4soM78TefU8CGRziJFtj3+pErIKIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796663529;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=mG9nxTkz03Ju4GTBzSH131doCFw0LTUTNPOnkmtLwjw=;
-	b=1FDJW/ny1QLTv3vIz/ypkE8Ax/aqW91BhyiS1G8CBUNoDtqXJiehY+6QjgW/Oqot+DmM
-	 qKvS4F6RBVM+1PxheHCDnYDp9ifZwUlKfmNwNPDlHsZn/+FloBSRB4HiLPrPFAGGZDLqF
-	 blz7fEuQ/ZdxXIZj+ILlTpOHjDePc9AcMOTCVEI4aZLLauJ7avvC1lFLhDpwAHgHpVNHl
-	 9gdUEpRbei0sDAMkruDibzkrikE/968LNTE5/A09SMbt2z5VPlk3RjXFvnvCGg7c8wh1v
-	 n4NleHLO/eEUzFd8zr4VYNjcM97haMvIqsCDJ2tGpf3xuHkB/zoEqKgAt8kwSrf3Ovw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796668772;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=OkOMxAAp9F/meBQzy+RJZUDpPu2XC+emvm8hWc+hArg=;
+	b=OehgKQRZFZReQGg5rF7k53AQAc51ljxnCRflOp2fk/aFtLCv3Yg1WAqInxXMkFj4gHFe
+	 9A6GiwwvwyxZxzHk0ymGZOhSQ+epXb9xy4KVM1jGDkLzPdZ1kjchPqG8drdjnxQ78x6go
+	 KltjLReruRPChIxLD+vvJHMSgSTKbN45n90mFylt+NSSwz1slXV8VZRKZnRWCPD05Vd2Q
+	 BYc2Ncg1kkW5WuERGDdzbyFHonD4sWZUjwNocOv88PjgSdFMfply98yiJORBbJaUH92CC
+	 TlH0gdZH2/aSdfybCnnpV9xYYiL81HG10+QaEc/gLUxahRm/gNFs7K5rnUYR17i37UA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tx1oxZac;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TanLIWnR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39C10606A69A;
-	Mon,  7 Dec 2026 17:12:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18D7D606A33B;
+	Mon,  7 Dec 2026 18:39:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tx1oxZac
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C90161F00A12;
-	Mon,  7 Dec 2026 17:12:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TanLIWnR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85FAE1F0093B;
+	Mon,  7 Dec 2026 18:39:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796663528;
-	bh=mG9nxTkz03Ju4GTBzSH131doCFw0LTUTNPOnkmtLwjw=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Tx1oxZacqFi4kFqBW16LizIkoytOIZEp0KEZf1Gn9+guXlCvw32rwHouPugkuxp9F
-	 c1h4Q5lDlcOA5lmbb3dABunfFx9hNKAMBVNslKp4uHnYiGjVvVUy5JF+0TjKGi8LkQ
-	 bZ7U0TzdbyOY/eaWXWD4vOk7afKyQImqP7GWRAno4xrUYWAM70gEh8+wyrXcm1LGEw
-	 2b+mmbWQsQNhRUfe4sBmN2hTFMGZ1qMHxPPkkm7VYSiB29gUASn3E8b/b7Vy8hrrwJ
-	 AxTo63PuX6XpmbI9owhUOwxSLE4N0sg51hC11Z8GYLOkdLjN49S2MXE0hkcg/f7qSw
-	 9xASYQ2C5AhZg==
-From: Andrey Albershteyn <aalbersh@kernel.org>
-To: "fsdevel" <linux-fsdevel@vger.kernel.org>,
-	"linux-ext4" <linux-ext4@vger.kernel.org>,
-	"linux-btrfs" <linux-btrfs@vger.kernel.org>,
-	"linux-f2fs" <linux-f2fs-devel@lists.sourceforge.net>,
-	"Eric Biggers" <ebiggers@kernel.org>,
-	"Christoph Hellwig" <hch@lst.de>,
-	"Carlos Maiolino" <cem@kernel.org>,
-	"fsverity" <fsverity@lists.linux.dev>,
-	"linux-xfs" <linux-xfs@vger.kernel.org>
-Cc: "Christian Brauner" <brauner@kernel.org>,
-	Andrey Albershteyn <aalbersh@kernel.org>,
-	david@fromorbit.com
-Subject: [PATCH v21 23/23] xfs: enable ro-compat fs-verity flag
-Date: Mon,  7 Dec 2026 18:10:30 +0100
-Message-ID: <20261207171031.147822-24-aalbersh@kernel.org>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261207171031.147822-1-aalbersh@kernel.org>
+	s=k20260515; t=1796668771;
+	bh=OkOMxAAp9F/meBQzy+RJZUDpPu2XC+emvm8hWc+hArg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=TanLIWnRHIL/1lNWoXj5+0WtVkVEAWTqi8DIys5IrhJ/cwkR86LQt4N98DnPgL0QC
+	 JV84O8fNbTXuXaqNbUDUPGlIJvtfZY745sEBfy8ElQZAiswp3E2EW72wxNtILxN+Rn
+	 025EWSgco96GOxIvH1sISs4Xg1G4zG51oMWTQZ3CqCqUrJPYJ+26q3cEprt76vORtr
+	 YlT7LQB0KpcYiD6q+vxTzt/2WF/JGzdMQj+TU/9qbCAn3mDquRQn72WjAehTBrV5ul
+	 S7uB4BfAWxWzO8jWu1hG+45oluFi8jelvrSpJ/fSIztKzGYYpJ0ogQS7MCxQMgYlVe
+	 GVsjHjHVFmO2w==
+Message-ID: <sashiko-outbox-254754@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v21 03/23] fs,fsverity: add I_VERITY_BUILDING inode
+ state flag
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Andrey Albershteyn" <aalbersh@kernel.org>, linux-ext4 <linux-ext4@vger.kernel.org>, "Eric
+ Biggers" <ebiggers@kernel.org>, "Christoph Hellwig" <hch@lst.de>, "Carlos
+ Maiolino" <cem@kernel.org>, fsverity <fsverity@lists.linux.dev>
+Cc: "Christian Brauner" <brauner@kernel.org>, david@fromorbit.com, dsterba@suse.cz, tytso@mit.edu
+In-Reply-To: <20261207171031.147822-4-aalbersh@kernel.org>
 References: <20261207171031.147822-1-aalbersh@kernel.org>
+ <20261207171031.147822-4-aalbersh@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 18:39:29 +0000
 X-Mailing-List: fsverity@lists.linux.dev
 List-Id: <fsverity.lists.linux.dev>
 List-Post: <mailto:fsverity@lists.linux.dev>
@@ -66,51 +62,47 @@ List-Subscribe: <mailto:fsverity+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:fsverity+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:fsverity+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Finalize fs-verity integration in XFS by making kernel fs-verity
-aware with ro-compat flag.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] tracing: missing TRACE_DEFINE_ENUM() for I_VERITY_BUILDING in
+  writeback.h
+--
 
-Guard addition of RO_COMPAT_VERITY with CONFIG_FS_VERITY=y. This way new
-kernels knowing about fsverity but without fsverity compiled will not be
-able to mount filesystem read-write.
+commit f41681a849dd71f970ea26dfc24c2bc818bb8138
+Author: Andrey Albershteyn <aalbersh@kernel.org>
 
-Signed-off-by: Andrey Albershteyn <aalbersh@kernel.org>
----
- fs/xfs/libxfs/xfs_format.h | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+fs,fsverity: add I_VERITY_BUILDING inode state flag
 
-diff --git a/fs/xfs/libxfs/xfs_format.h b/fs/xfs/libxfs/xfs_format.h
-index e6711a486883..692c72aec986 100644
---- a/fs/xfs/libxfs/xfs_format.h
-+++ b/fs/xfs/libxfs/xfs_format.h
-@@ -375,11 +375,23 @@ xfs_sb_has_compat_feature(
- #define XFS_SB_FEAT_RO_COMPAT_REFLINK  (1 << 2)		/* reflinked files */
- #define XFS_SB_FEAT_RO_COMPAT_INOBTCNT (1 << 3)		/* inobt block counts */
- #define XFS_SB_FEAT_RO_COMPAT_VERITY   (1 << 4)		/* fs-verity */
-+
-+/*
-+ * Kernels built without fs-verity support don't know how to work with
-+ * fs-verity inodes, so don't claim the feature is supported.
-+ */
-+#ifdef CONFIG_FS_VERITY
-+# define XFS_SB_FEAT_RO_COMPAT_VERITY_KNOWN	XFS_SB_FEAT_RO_COMPAT_VERITY
-+#else
-+# define XFS_SB_FEAT_RO_COMPAT_VERITY_KNOWN	0
-+#endif
-+
- #define XFS_SB_FEAT_RO_COMPAT_ALL \
- 		(XFS_SB_FEAT_RO_COMPAT_FINOBT | \
- 		 XFS_SB_FEAT_RO_COMPAT_RMAPBT | \
--		 XFS_SB_FEAT_RO_COMPAT_REFLINK| \
--		 XFS_SB_FEAT_RO_COMPAT_INOBTCNT)
-+		 XFS_SB_FEAT_RO_COMPAT_REFLINK | \
-+		 XFS_SB_FEAT_RO_COMPAT_INOBTCNT | \
-+		 XFS_SB_FEAT_RO_COMPAT_VERITY_KNOWN)
- #define XFS_SB_FEAT_RO_COMPAT_UNKNOWN	~XFS_SB_FEAT_RO_COMPAT_ALL
- static inline bool
- xfs_sb_has_ro_compat_feature(
--- 
-2.54.0
+This commit adds a VFS inode state flag I_VERITY_BUILDING and sets it in
+the generic fs-verity enable path between ->begin_enable_verity() and
+->end_enable_verity().  It also adds the fsverity_is_building() helper and
+exposes the new flag in the writeback tracepoint state formatter.
 
+> diff --git a/include/trace/events/writeback.h b/include/trace/events/writ=
+eback.h
+> index 13ee076ccd166..6d0473d0f2701 100644
+> --- a/include/trace/events/writeback.h
+> +++ b/include/trace/events/writeback.h
+> @@ -28,7 +28,8 @@
+>  		{I_DONTCACHE,		"I_DONTCACHE"},		\
+>  		{I_SYNC_QUEUED,		"I_SYNC_QUEUED"},	\
+>  		{I_PINNING_NETFS_WB,	"I_PINNING_NETFS_WB"},	\
+> -		{I_LRU_ISOLATING,	"I_LRU_ISOLATING"}	\
+> +		{I_LRU_ISOLATING,	"I_LRU_ISOLATING"},	\
+> +		{I_VERITY_BUILDING,	"I_VERITY_BUILDING"}	\
+>  	)
+> =20
+>  /* enums need to be exported to user space */
+
+[Severity: Low]
+Should I_VERITY_BUILDING also be registered with TRACE_DEFINE_ENUM()?
+
+I_VERITY_BUILDING is an enum constant in enum inode_state_flags_enum rather
+than a macro, so TP_printk() stringifies it literally in writeback event
+format files.  Without TRACE_DEFINE_ENUM(), userspace parsers such as perf
+and trace-cmd cannot resolve its numeric value or decode the flag.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207171031.1478=
+22-1-aalbersh@kernel.org?part=3D3
