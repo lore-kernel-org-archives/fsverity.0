@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796715919;
-	b=xPCsNOsSnbCcWwW6DbakkWShpiH8mwSdjUIKdSMioder++C22gvlg+GHdiavSgcXnOZt
-	 aUV688pH3lVknnOVjFxIbD45I2uTUxflGvSh5M7qolnDyeJ08kD4AcU9X1EdLGdd8RD5J
-	 c+0AKnJa3prbRw+XGnq9utXoIn52hsrENHchPH8Glu4k1g2ufycV/hEApQKZWRteisr8J
-	 jiGLJ2UEqkJlDEoYqU7Ew8bu9vfpbXs1qyey0/HqMgESWuUTnnhmf224Cpl3VDQGkLC35
-	 OqqxeEuPgoq92Q8y6nyCW5gtEUUnhsClj+qAMxAgpcjaFg+VvNul5hH1qWKVQbrKNow==
+	t=1796715990;
+	b=yWMMtkg7DTnwAl/FUvgTleY52cqlO4bjcxLjoQPUtGjjiKIvsot5yls9UHgd10bc+GxQ
+	 piwgK9QBhpe5HBi2ZEB/M/T1PIvxrei6BArQEL/M6vWHbeQk4PiNMPbl4di/rfNCLNpkJ
+	 niXwR6tJJk1ccloilMnnl90ZL1bvqnstdxGtmGTu8PCftXUNwP59l8ouE0MC61gg0vF78
+	 WIKOACB4KNGrgy/kACq6ogZulKqOp7Wwqsr6xzP6O5RU8lh+rRWldY+zaAnSOZrHD4VGU
+	 mkMXLmagRX+bpApBMgDkTSQ6mUdtV4R8KKCeUCITeYbUqG/3R7UoLhC03AhSxZmwp8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796715919;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796715990;
 	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
 	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=M7NmYC/Iylm9myghHwqILim55SAUt9QrM+UZYk0eJlw=;
-	b=N0O+VvWGdmxu3bOdwUKZSCYMYtQGhRhj7f+UEBEHxKBBduFol5EUna7l9RCmksX8at6O
-	 jnXxlEXoutfpmSmDUyIHfEhWNN84WiwQsA49X3xyJA2LqAV+UqjXzHx2kcuzlP645hG/z
-	 /cIxjKRM67l4OK2DxW4BHrgf5twXOP4IfUXNBwCV7JmuZZQzTa9C4FkFEvYSbDq6gDVs7
-	 jXRY3Z5ayqVfNV3gR0d0djHSc6ZxhCqw5TmGBqGDCNxpVIb7F8jhjczmgtOxAMCntUPB5
-	 T49bGFgNHSo8nTuvznG4XoZ/SSEFcWXc5qaZahymFqHMDaFeYznls+jCk/+MwsI0Stw==
+	bh=VFnAMEc1YIKRKZ7fxo3zZn/pnEvHB1I5all4+4OTh0o=;
+	b=XVa0IHBHxlVNbwQJnn+VnYUUhgAXyDh0LyygXInyRcl7FYsrZpP8rFBwwGeptjsaMU5k
+	 84VdesNPrncHTsG3AcifKXoEdsbBuwUJPs9EuVKZsHToefjsFyO5lcd0xaxYxxs5OQ1iO
+	 dp28JY8wgLFgiZWVTIDvVG+mtGj1nwW6CZ5L1EVMZ7sza6V1h9dNxowYBSsQaBkHaJ1yu
+	 XYKhb9xg4BJ4yxcUQPgrnWp51SR/uNTJjJhlW4o4AKHhy7OUAx7i9rhqL6+XeyTZ+mu9c
+	 BuJitYP25TGSRMC55f4NGq0Ji5DlORgMT0pKSiRexyz+qWQV6ZOlPMQAC2UmTCBcrZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=lst.de;
 	spf=pass smtp.mailfrom=lst.de;
@@ -23,29 +23,27 @@ ARC-Authentication-Results: i=1; smtp.subspace.kernel.org;
 Received: from verein.lst.de (verein.lst.de [213.95.11.211])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFDBA606A32D
-	for <fsverity@lists.linux.dev>; Tue,  8 Dec 2026 07:45:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFDBA606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E14C606A31D;
+	Tue,  8 Dec 2026 07:46:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E14C606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
 Received: by verein.lst.de (Postfix, from userid 2407)
-	id 9A1FC68CFE; Tue,  8 Dec 2026 08:45:14 +0100 (CET)
-Date: Tue, 8 Dec 2026 08:45:13 +0100
+	id 3324468CFE; Tue,  8 Dec 2026 08:46:26 +0100 (CET)
+Date: Tue, 8 Dec 2026 08:46:25 +0100
 From: Christoph Hellwig <hch@lst.de>
-To: Andrey Albershteyn <aalbersh@kernel.org>
-Cc: fsdevel <linux-fsdevel@vger.kernel.org>,
+To: sashiko-reviews@lists.linux.dev
+Cc: Andrey Albershteyn <aalbersh@kernel.org>,
 	linux-ext4 <linux-ext4@vger.kernel.org>,
-	linux-btrfs <linux-btrfs@vger.kernel.org>,
-	linux-f2fs <linux-f2fs-devel@lists.sourceforge.net>,
 	Eric Biggers <ebiggers@kernel.org>, Christoph Hellwig <hch@lst.de>,
 	Carlos Maiolino <cem@kernel.org>,
 	fsverity <fsverity@lists.linux.dev>,
-	linux-xfs <linux-xfs@vger.kernel.org>,
-	Christian Brauner <brauner@kernel.org>, david@fromorbit.com
-Subject: Re: [PATCH v21 17/23] xfs: reject reflinks that would modify
- fsverity inodes
-Message-ID: <20261208074513.GF29399@lst.de>
-References: <20261207171031.147822-1-aalbersh@kernel.org> <20261207171031.147822-18-aalbersh@kernel.org>
+	Christian Brauner <brauner@kernel.org>, david@fromorbit.com,
+	"Darrick J. Wong" <djwong@kernel.org>, dsterba@suse.cz,
+	tytso@mit.edu
+Subject: Re: [PATCH v21 19/23] xfs: add fs-verity ioctls
+Message-ID: <20261208074625.GG29399@lst.de>
+References: <20261207171031.147822-1-aalbersh@kernel.org> <20261207171031.147822-20-aalbersh@kernel.org> <sashiko-outbox-255360@kernel.org>
 X-Mailing-List: fsverity@lists.linux.dev
 List-Id: <fsverity.lists.linux.dev>
 List-Post: <mailto:fsverity@lists.linux.dev>
@@ -57,10 +55,20 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261207171031.147822-18-aalbersh@kernel.org>
+In-Reply-To: <sashiko-outbox-255360@kernel.org>
 User-Agent: Mutt/1.5.17 (2007-11-01)
 
-Looks good:
+On Mon, Dec 07, 2026 at 11:10:32PM +0000, sashiko-bot@kernel.org wrote:
+> [Severity: High]
+> Can pNFS block layouts race with FS_IOC_ENABLE_VERITY or bypass fs-verity on
+> XFS?
+> 
+> xfs_fs_map_blocks() rejects realtime and reflink inodes with -ENXIO, but does
+> not check fsverity_is_building(inode), IS_VERITY(inode), or
+> XFS_DIFLAG2_VERITY.  During enable_verity(), inode_lock() is dropped after
+> setting I_VERITY_BUILDING, and xfs_fsverity_write_merkle() performs buffered
+> writes and delalloc reservations past EOF without XFS_IOLOCK or XFS_MMAPLOCK:
 
-Reviewed-by: Christoph Hellwig <hch@lst.de>
+Yes, we should probably add the fsverity building check to
+xfs_fs_map_blocks.
 
