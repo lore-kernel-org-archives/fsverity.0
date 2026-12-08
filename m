@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796715319;
-	b=41iTReex4s9ScKdP9iwoo3fGxpkp9h7C50h5ZKPKS+dgZyrocdY8fH910/CagXmqqpY4
-	 ToKidBGsnKeTQh3rnnMnbNbhokACEiipIpO4xeSoamTRluJCEWOToiyJMq+uC5gTeIhBG
-	 N5Ykaijn/kvAfS1iWAocdhzuWPAJ+sXcY+tyqPw2Kcv2tJSYeWEVhaFo8x8uodkSq9F4d
-	 vMoMamgaYrW+awRAymdFPN/hDkit0AD6QNfoqeTSZRtQyeA3wFCZcsSW8EmcoUPcbD90j
-	 lFl67x090rJ/6BwHywVr9VHNeqTEsG7snVw6q2SGdry+ZF/cI/6IxJ/xTQD1/ZreD2g==
+	t=1796715474;
+	b=bY3Lr8wEZfOLdUASzPePVqcc+c4m6x5cpwoYBw1OooHbYneTbruxTlKTBRiMxQdobzKm
+	 Xs1wEhRPmS2ZUjyrzqIDh+ew8QL6MnZIGc50m9wVx1PD7oG6eYVr/red726mXawx/XACD
+	 ss9HCMwMniaE28a1QjEGxm2UO0Fjd3UfsrlGG0xZqrvXTAtX2rTOD2xJRUsU1qLCQ/R89
+	 p/9cIxmHe/y0r4dmq/WfcIFtUmmFnuY+lkHDpUhxAVFhbOVT/ZWsCat97zf4o6mAjUuwS
+	 0sJFPLE8VdqqgjBV2fVE73hWuQ30iFl0XfA5B0qTwpfFBJen6m7q24kMkrnSHqNafdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796715319;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796715474;
 	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
 	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=sVZ6gJLTDC01twHF9eJ+St23tTUDlHx+dz/gPPJU3yw=;
-	b=X6XnM4HaghIaFehmxq4N3nAB0j6sOPssbW6pG6WWGTTGDaF4Ek225S5PCLtqYY/Z31k9
-	 IM7oY09HaW/TT0zrZQ1Lvv3JfD9Ib/1sc4kDHh8XZzBhp3abKi3h0gPoHyQA4pTryPYNb
-	 ZtHLc8qCplitNiIncWjW/4kBOL7nGaZRBqjybAPicGTZO6IAIRnVMMFOqzYYevWBV8LgP
-	 5WTZWZkOwMkBz/96DY/HcfvXLdNdNzWeyWlDmB6h4NsbBRD3QM5VnfRrHhQ1wwjq0EV3i
-	 KcZiNDpxOxbxQJYBWLZNkLvGuqI+aFQ2U9179rNmU4eOzEbjwZ8dMVWIBTG34u2dlfw==
+	bh=rhyl7JmJpBN2AYOfnBCNUYhfVxuzohfD5YNNEchAPMA=;
+	b=N//zbTZGAZo+rwWyVGEm9BzwaL3PzxNbx8wikqsc6EJgdcAfS6CLCPduVu6M50YZzM4r
+	 otXQ4ZIrEsX4MeC2VR+kzeB7lXPZ4xN7lXdutulZLVw57mWHdo45K4Gk6xDbiokAjTri3
+	 lfIWKvHXNuX4GT5eIvDo/v1BKvVy+zy9zlHrmqSM7ZgaSscs8Jqzr0nh4E7BPW1mEU6kj
+	 vZ72R03hQi8EjidRYSYOnTN3cBfY6Ys1qwiSpZD2HIDcnClaHIFlnIjgdKCHfUeQR2Nfb
+	 nU674RdJ53LEKNrSYrxlk5VcWF6oZHgdYBTFIYCQ4dzJ/r954sPT7FR2g4F4IEKE9wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=lst.de;
 	spf=pass smtp.mailfrom=lst.de;
@@ -23,28 +23,27 @@ ARC-Authentication-Results: i=1; smtp.subspace.kernel.org;
 Received: from verein.lst.de (verein.lst.de [213.95.11.211])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C009606A31D;
-	Tue,  8 Dec 2026 07:35:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C009606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A1E6606A31D;
+	Tue,  8 Dec 2026 07:37:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A1E6606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
 Received: by verein.lst.de (Postfix, from userid 2407)
-	id F038F68CFE; Tue,  8 Dec 2026 08:35:14 +0100 (CET)
-Date: Tue, 8 Dec 2026 08:35:14 +0100
+	id 53F7568CFE; Tue,  8 Dec 2026 08:37:50 +0100 (CET)
+Date: Tue, 8 Dec 2026 08:37:49 +0100
 From: Christoph Hellwig <hch@lst.de>
 To: sashiko-reviews@lists.linux.dev
-Cc: Andrey Albershteyn via Linux-f2fs-devel <linux-f2fs-devel@lists.sourceforge.net>,
+Cc: Andrey Albershteyn <aalbersh@kernel.org>,
 	linux-ext4 <linux-ext4@vger.kernel.org>,
 	Eric Biggers <ebiggers@kernel.org>, Christoph Hellwig <hch@lst.de>,
 	Carlos Maiolino <cem@kernel.org>,
-	fsverity <fsverity@lists.linux.dev>, david@fromorbit.com,
-	Christian Brauner <brauner@kernel.org>,
-	Andrey Albershteyn <aalbersh@kernel.org>, dsterba@suse.cz,
-	tytso@mit.edu
-Subject: Re: [f2fs-dev] [PATCH v21 12/23] xfs: handle fsverity I/O in
- write/read path
-Message-ID: <20261208073514.GB29399@lst.de>
-References: <20261207171031.147822-1-aalbersh@kernel.org> <20261207171031.147822-13-aalbersh@kernel.org> <sashiko-outbox-255084@kernel.org>
+	fsverity <fsverity@lists.linux.dev>,
+	Christian Brauner <brauner@kernel.org>, david@fromorbit.com,
+	dsterba@suse.cz, tytso@mit.edu
+Subject: Re: [PATCH v21 13/23] xfs: use read ioend for fsverity data
+ verification
+Message-ID: <20261208073749.GC29399@lst.de>
+References: <20261207171031.147822-1-aalbersh@kernel.org> <20261207171031.147822-14-aalbersh@kernel.org> <sashiko-outbox-255149@kernel.org>
 X-Mailing-List: fsverity@lists.linux.dev
 List-Id: <fsverity.lists.linux.dev>
 List-Post: <mailto:fsverity@lists.linux.dev>
@@ -56,68 +55,64 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-255084@kernel.org>
+In-Reply-To: <sashiko-outbox-255149@kernel.org>
 User-Agent: Mutt/1.5.17 (2007-11-01)
 
-On Mon, Dec 07, 2026 at 08:57:50PM +0000, sashiko-bot@kernel.org wrote:
-> [Severity: Low]
-> Should xfs_fsverity_metadata_offset() live in kernel-only fs/xfs/ rather than
-> shared fs/xfs/libxfs/?
+On Mon, Dec 07, 2026 at 09:21:37PM +0000, sashiko-bot@kernel.org wrote:
+> [Severity: High]
+> Can sharing iomap_ioend_bioset between file data reads and
+> integrity-protected Merkle tree reads deadlock under memory pressure?
 > 
-> Files under fs/xfs/libxfs/ are synced with userspace xfsprogs, where
-> <linux/fsverity.h> and VFS i_size_read(VFS_IC(ip)) are kernel-only and
-> headers do not include xfs_platform.h.  No libxfs code calls this helper, and
-> xfs_verity.h does not use anything from <linux/fsverity.h> itself (leaving
-> fs/xfs/xfs_iomap.c relying on it transitively).
+> On a block device with bdev_has_integrity_csum(), xfs_get_iomap_read_ops()
+> selects xfs_iomap_read_ops (backed by iomap_ioend_bioset, 32 reserved
+> entries on 4 KiB pages) for both file data reads and Merkle tree metadata
+> reads.  Completed data bios stay allocated from iomap_ioend_bioset while
+> queued on fsverity_read_workqueue and throughout fsverity_verify_bio(), and
+> are only freed afterward in iomap_finish_ioends().
 
-I guess you already did an attempted userspace port?  The above does
-sounds sensible to me, as <linux/*.h> includes are a major pain for
-libxfs resync, though.
+Yes, this sounds real.  Looks like we need a separate bio_set here.
 
+> > +	if (IS_ENABLED(CONFIG_FS_VERITY) && fsv_ioend) {
+> > +		ioend->io_private = NULL;
+> > +		if (!error) {
+> > +			fsverity_enqueue_verify_work(&fsv_ioend->work);
+> > +			return;
+> > +		}
+> > +		mempool_free(fsv_ioend, &xfs_fsverity_ioend_pool);
+> > +	}
+> > +
+> >  	iomap_finish_ioends(ioend, error);
+> >  }
+> 
+> [Severity: High]
+> Does enqueueing fsv_ioend->work without calling fs_bio_integrity_free(bio)
+> deadlock on fs_bio_integrity_pool and integrity_buf_pool?
+
+s/does/can under worst case conditions/, but yes.
+
+> >  	if (ioend_flags & IOMAP_IOEND_INTEGRITY)
+> >  		fs_bio_integrity_alloc(bio);
+> >  	bio->bi_end_io = xfs_end_io_read;
+> 
 > [Severity: Medium]
-> Now that xfs_bmbt_to_iomap() sets IOMAP_F_FSVERITY, can
-> iomap_read_folio_iter() mark uninitialized page-cache folios uptodate on a
-> hole when ctx->vi is NULL?
+> Does unconditionally setting BIO_COMPLETE_IN_TASK right after this add an
+> unnecessary workqueue hop for fs-verity reads on non-integrity storage?
 > 
-> fs/iomap/buffered-io.c:iomap_read_folio_iter() {
->     ...
-> 		if ((iomap->flags & IOMAP_F_FSVERITY) &&
-> 		    iomap->type == IOMAP_HOLE) {
-> 			if (ctx->vi)
-> 				fsverity_fill_zerohash(folio, poff, plen,
-> 						       ctx->vi);
-> 			iomap_set_range_uptodate(folio, poff, plen);
->     ...
-> }
-> 
-> When opening a cold S_VERITY inode, fsverity_file_open() ->
-> xfs_fsverity_get_descriptor() reads the descriptor via
-> fsverity_pagecache_read() while fsverity_active(inode) is true and ctx->vi is
-> still NULL.  On a crafted XFS image whose descriptor range spans hole blocks
-> overlapping the Merkle tree offset, those unzeroed folios are cached as
-> uptodate and later copied to userspace by FS_IOC_READ_VERITY_METADATA in
-> fsverity_read_merkle_tree().
-> 
-> Adding an else branch calling folio_zero_range(folio, poff, plen) when
-> ctx->vi is NULL avoids caching uninitialized memory.
+> When IOMAP_IOEND_INTEGRITY is not set, bio_endio() punts every completed
+> fs-verity read bio to bio_complete_wq (which lacks WQ_HIGHPRI), where
+> xfs_end_io_read() only enqueues fsv_ioend->work onto the WQ_HIGHPRI
+> fsverity_read_workqueue.  That adds an extra kworker wakeup and context
+> switch per read bio and exposes completions to normal-priority scheduling
+> delays.  Since fsverity_enqueue_verify_work() and mempool_free() are safe in
+> atomic context, setting BIO_COMPLETE_IN_TASK only when IOMAP_IOEND_INTEGRITY
+> is set (and using bio_complete_in_task(bio) before iomap_finish_ioends() on
+> error) would avoid the extra hop.
 
-This does sound reasonable.
+Yes.
 
-> [Severity: Medium]
-> Does keeping i_size unchanged for IOMAP_F_FSVERITY writes cause
-> xfs_ioend_is_append() to misfire on every fs-verity metadata ioend?
-> 
-> Because fs-verity metadata lives at offsets at or above
-> round_up(i_size, XFS_FSVERITY_START_ALIGN) and i_disk_size stays at i_size,
-> xfs_ioend_is_append() always evaluates to true for metadata ioends during
-> FS_IOC_ENABLE_VERITY.  In xfs_end_ioend_write(), every completed metadata
-> ioend then calls xfs_setfilesize(), allocating a tr_fsyncts transaction and
-> taking XFS_ILOCK_EXCL only to see xfs_new_eof() return 0 and cancel the
-> transaction; xfs_ioend_needs_wq_completion() also needlessly routes
-> non-unwritten metadata ioends to mp->m_unwritten_workqueue.
-> 
-> Clamping the ioend end offset to i_size_read(ioend->io_inode) or excluding
-> fs-verity metadata offsets in xfs_ioend_is_append() would avoid this extra
-> transaction and lock churn.
+> Flushing fsverity_read_workqueue (or draining in-flight fs-verity ioends)
+> during unmount or exit_xfs_fs() would prevent executing unmapped module
+> text.
 
-The latter does sounds reasonable to me.
+Yes, we need that.
+
