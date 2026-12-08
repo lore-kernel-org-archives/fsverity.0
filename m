@@ -1,49 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796720186;
-	b=zOJVYHdtqeynl0fPgVg8XFrvme5VfiUs3B1pnCVGNcEecLXyVBgsqHTXTSInsFmwBLFL
-	 8H+EiXV8OC6dWURV9pWdlBRGArEoNkTRnBh3KPrXLS141BiOmuycuJbpEhHsK+E5ot0aG
-	 CzbBpchXmmf+ss4F6vKUB3RSgkEpLADfE7lHM73XKIKQZdJ8qGjpwR/pkBcAcOMy8lufQ
-	 Xqj/o+ftPUBW9dg30mJZFkoyUlQNuyjIL+9SuGUAHB5a0LhPgFRXyiiAikOW4JS8TaReE
-	 TQlVYQXkSDXQO2yDV0aZrk8d0ejPIAlpCeroICthXYzqIo3jWNo9Gv+beEsyz/RoWCw==
+	t=1796720935;
+	b=C3fe3jNnjRg2J+kHchHAyNOjDH+QTvlvB8pt+J11aR5qqmJS+UjJLQOx/Krxs9k27wv4
+	 C6mpryE+bN7rdpXI7mKiQB1m9sBxoq2KI6QcecTrVG9ZUrDs9iN5h7FjrhgmUWSw4iM/2
+	 PdiNKCIne68bpd8QmZHVNak86EbmtPkp7bxwuU8/3PtZf5nri6PKplxhNvIUsM9/Wwwe/
+	 oDao5vJk7tkFJO3fngvV436SI3Uow9j7seeCrImztbp6WcDkGk+0xwexwPhVdU/V8dZyB
+	 Yt/0Fzo0Cq+s5612jDfkCldbd0VwD3RNIb/JvHIRzYUk4OPj5gwqO4dcoj8fezr6Zrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796720186;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=aWyAI8oxTXyNOFLVk0OTDEH67k5wAnjEq6walWK9zIM=;
-	b=3W0qjU3aPPR4fIybMvil3WDnVaSPtXG4okjrT+41vSyOBcDKVpVY613CyGID5b1dUJWx
-	 KNfaDCsk2XVo49KGrRbW0Blafzk+8dudVQZTljFRM2SsdX6fhFto7Jq+UJt9EggNZLcMZ
-	 qNQr8jcQKhaOEpBnSFEUJe6VDDf34vsAAP86rBR+U/05nmgBtCSja+1JXL88KmbV0SkPZ
-	 wovw7jWmlBknktnX9c7z6qfsNPqrOtfUzRo5xbS5SuptvK6We79cB1jYV7cISwn5vpSec
-	 ja+QGcB2C/KuZ0EF41QRHEdRueTuaWMNhJX+r1UR3i8gmGKOU+7FPj5gesBDf1ntxDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796720935;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=mX6FBL5yPVoICV9/L+npcVkYskMxoS8FsmEaGqqLZ6I=;
+	b=5GK1za2/k3bhTPdcdJ6TNuEdi/3W/wDYIyXzkoaqz8/kqsUPOj5lBbLWeP8cm466lkFn
+	 r25rgjT6+W/2/Qqfud3rhrncJoNRAkUWEyaU+lr8lEekRKNOq3xIKETvtA8VS1mj1whmL
+	 63CGWUJAS+cFJPlFgYxYJ8uOpEstspRJKCCjweniDfQ11A6SW8SX42t5fMJlEpu4MT7aQ
+	 c3q/duD/rvFc02SHzPmQsX/jdC8A6sHIyqTdMjn45EcYaYOkSFEZMYP3NsnUdtE9ES0z6
+	 UW0Pnhb7XdNv3iBvHkKUT8PYZWf/zkFwEGhnEv5POMOS3YIgWkI/r3zGf6qZLqgG/Fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lst.de;
-	spf=pass smtp.mailfrom=lst.de;
-	arc=none smtp.remote-ip=213.95.11.211
-Received: from verein.lst.de (verein.lst.de [213.95.11.211])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nhugzk9b;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA0EF606A31D;
-	Tue,  8 Dec 2026 08:56:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA0EF606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
-Received: by verein.lst.de (Postfix, from userid 2407)
-	id 24A8468D05; Tue,  8 Dec 2026 09:56:21 +0100 (CET)
-Date: Tue, 8 Dec 2026 09:56:20 +0100
-From: Christoph Hellwig <hch@lst.de>
-To: Andrey Albershteyn <aalbersh@kernel.org>
-Cc: Christoph Hellwig <hch@lst.de>, sashiko-reviews@lists.linux.dev,
-	linux-ext4 <linux-ext4@vger.kernel.org>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Carlos Maiolino <cem@kernel.org>,
-	fsverity <fsverity@lists.linux.dev>,
-	Christian Brauner <brauner@kernel.org>, david@fromorbit.com,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25796606A31D;
+	Tue,  8 Dec 2026 09:08:54 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nhugzk9b
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2236B1F0092B;
+	Tue,  8 Dec 2026 09:08:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796720934;
+	bh=mX6FBL5yPVoICV9/L+npcVkYskMxoS8FsmEaGqqLZ6I=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Nhugzk9bh8ICWnLBsRzRuNxCNuYbqZjm30O6xtGJmtvFMWB4LZviHWbfcH8GpXqzO
+	 /1q86lEenwF5AgrqcGMLcawZJchV1iKn55h/PlbJFIc1kb1lGzoYEaBvllKByG6+C6
+	 ikfF3hJejpWL+2zzUc9QBGEGWZ3Ehj2ghuseewQraNBB+WbpgEGTlV69pLIyzWTTQD
+	 Rw5LQCw+oStwFjMx/ShBhC6WkGcxjvvApRGpoMmsoQKJeNuRf95o1L6ssV9MTu3R8J
+	 PYMyN+DqZaXfIMwSu7weOZ+bnKyfIdDHNPrCmzUHRJIkoD+b4EvJtrc/lFH0sbaknD
+	 fAt2VEFFN0GoA==
+Date: Tue, 8 Dec 2026 10:08:49 +0100
+From: Andrey Albershteyn <aalbersh@kernel.org>
+To: Christoph Hellwig <hch@lst.de>
+Cc: sashiko-reviews@lists.linux.dev, 
+	Andrey Albershteyn via Linux-f2fs-devel <linux-f2fs-devel@lists.sourceforge.net>, linux-ext4 <linux-ext4@vger.kernel.org>, 
+	Eric Biggers <ebiggers@kernel.org>, Carlos Maiolino <cem@kernel.org>, 
+	fsverity <fsverity@lists.linux.dev>, david@fromorbit.com, Christian Brauner <brauner@kernel.org>, 
 	dsterba@suse.cz, tytso@mit.edu
-Subject: Re: [PATCH v21 03/23] fs,fsverity: add I_VERITY_BUILDING inode
- state flag
-Message-ID: <20261208085620.GA32715@lst.de>
-References: <20261207171031.147822-1-aalbersh@kernel.org> <20261207171031.147822-4-aalbersh@kernel.org> <sashiko-outbox-254754@kernel.org> <20261208071850.GA29145@lst.de> <axfDPJkhim0t5mU4@aalbersh-thinkpadx1carbongen13.rmtcz.csb>
+Subject: Re: [f2fs-dev] [PATCH v21 08/23] xfs: introduce fsverity on-disk
+ changes
+Message-ID: <axfFY9_ahsiRNOk9@aalbersh-thinkpadx1carbongen13.rmtcz.csb>
+References: <20261207171031.147822-1-aalbersh@kernel.org>
+ <20261207171031.147822-9-aalbersh@kernel.org>
+ <sashiko-outbox-254906@kernel.org>
+ <20261208072215.GC29145@lst.de>
 X-Mailing-List: fsverity@lists.linux.dev
 List-Id: <fsverity.lists.linux.dev>
 List-Post: <mailto:fsverity@lists.linux.dev>
@@ -55,25 +65,43 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <axfDPJkhim0t5mU4@aalbersh-thinkpadx1carbongen13.rmtcz.csb>
-User-Agent: Mutt/1.5.17 (2007-11-01)
+In-Reply-To: <20261208072215.GC29145@lst.de>
 
-On Tue, Dec 08, 2026 at 09:52:34AM +0100, Andrey Albershteyn wrote:
-> On 2026-12-08 08:18:50, Christoph Hellwig wrote:
-> > On Mon, Dec 07, 2026 at 06:39:29PM +0000, sashiko-bot@kernel.org wrote:
-> > > [Severity: Low]
-> > > Should I_VERITY_BUILDING also be registered with TRACE_DEFINE_ENUM()?
-> > > 
-> > > I_VERITY_BUILDING is an enum constant in enum inode_state_flags_enum rather
-> > > than a macro, so TP_printk() stringifies it literally in writeback event
-> > > format files.  Without TRACE_DEFINE_ENUM(), userspace parsers such as perf
-> > > and trace-cmd cannot resolve its numeric value or decode the flag.
+On 2026-12-08 08:22:15, Christoph Hellwig wrote:
+> On Mon, Dec 07, 2026 at 07:38:16PM +0000, sashiko-bot@kernel.org wrote:
+> > > -	inode->i_flags &= ~(S_IMMUTABLE | S_APPEND | S_SYNC | S_NOATIME);
+> > > +	inode->i_flags &=
+> > > +		~(S_IMMUTABLE | S_APPEND | S_SYNC | S_NOATIME | S_VERITY);
+> > >  	inode->i_flags |= flags;
+> > >  }
 > > 
-> > Yes, it probably should..
+> > [Severity: High]
+> > Can clearing S_VERITY in inode->i_flags before re-setting it open a window
+> > where concurrent readers observe IS_VERITY(inode) as false on a live verity
+> > inode?
 > > 
+> > An unprivileged file owner can invoke FS_IOC_SETFLAGS on a verity-enabled
+> > file, reaching xfs_diflags_to_iflags(ip, false) while open() checks
+> > IS_VERITY(inode) without holding the inode lock:
 > 
-> well, none of these flags is registered, I would prefer not to
-> include it
+> Yeah.  This is a more of a pre-existing issue as I would not vouch for
+> no unlocked checks for the other flags, but using a local variable
+> instead of the read-modify on the live inode does sound like a sensible
+> prep patch here.
+> 
+> > Updating inode->i_flags via inode_set_flags() and leaving S_VERITY out of the
+> > clear mask (like S_DAX) would prevent the transient clear and preserve the
+> > required ordering.
+> 
+> Or using the helpers, although I find the semantics a bit confusing.
+> 
 
-Oh, right.  Let's ignore that for now, and maybe do it as a follow up.
+I don't think only local var is going to help here, we either still
+want to initialize it with inode flags or use inode_set_flags() with
+right mask.
 
+So, I think this needs local var + inode_set_flags() + helper
+to strip S_VERITY.
+
+-- 
+- Andrey
