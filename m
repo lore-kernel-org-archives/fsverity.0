@@ -1,55 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797054177;
-	b=JRdIt+Ri1UlZ5/j+B/Fdo3qKBKYWYMP2FK5fGnWy5vP7WbNCiqC6aOQzb5AViD8prDp3
-	 wmHomvDh4j0cEx2xFsFjM8tKZ/baPYfQxXhGh1kJ1yd58NS8iCxbiAUmV4ahN2TtTv7Cx
-	 VdlF6Skf6RsvJODKibMCnyHVDk3lFaO9agfFV4tePiPbbVWOWROyhxFS9aFKuP+nGAjpK
-	 s7VJUlwQR/zRgDF1OKmFOUv98hRhtkQgDAxLBxtfpq1g9rxiI7cedtvSTMs9VZQvkTf75
-	 oTFuZl2aUENfPiKBJ9Qt3izM96ycgb+DX4GWlOhNzj5gDL1rmtWO0N6/4VUfRtis/xw==
+	t=1797113875;
+	b=ig/IdWyZlVAndp7LpBu2MAnB4+eHfs8IOYUA6IKW1vIu8mZvc1eBjjZcDRwYU72h1Lsy
+	 fhl7dfrl5tSsqM6d/z9IZQ+MXp+m07QH/M9EPyKuZCy61qdUvIX1by7O19grfQbmbyc+o
+	 erPzVwmJiX0ruGr47m1a2MKq6EeaQ5jILfEPkKQARYjE0ZO0g6/Xrvai/+dogawxL3PLN
+	 6vvStLmAsPUBmQI8AsdPm5ZZLq58xewkXbUFi23rRL4vAgdmoAzdcmqDvYDkrZZVYH7JA
+	 bhAZzvI468mVxMlMBUXnuvoIYnQP+kfKjhXET16659NpwJPKuODybn9qsOkjw1QmhBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797054177;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=4QhJ+X0l9qqRZugDjpR26puMfVLit0atqdyTMtW3Arc=;
-	b=Yh2M5oT+qyluaBEDG1tu05HBZKciZUbTpVzboGiHJpjgiK+txgXqpz6LN3526VzzOKt9
-	 VC5A7qTw8nFSFyD2NV6t2EtI6ZZBH9H+Cgn9ApwMhuEpv/tILyNBB2lIiqCUpeX1Nf116
-	 Q3c2dh5JyaDgt+UuNV4lp5snoOlzrrgsGsvDeitOy9Ec7qMlRpy0Dv6zURpdFmsZVcYHF
-	 rm35x9gSN3Vp9tOYf6MOUSoTnTBeFfbbg8D3Fu7WhnKz+8JPOlAizYWOEZYcixmHHY1dJ
-	 o6+vlAaKBk+DdQjO4bG+WdqGfGrvImLXGhP+34v0VT1y8ZsQQaVeLICzTYxMWUQ8OnQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797113875;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=M9pozrmetGJ/zypzlDSELe2VBfgxl3Bn/HD4J5dhUCg=;
+	b=xiu+AA63k6zoXuJ6VF8rntKA84PNVI8aE4Eam+ynajHt8t1t+Jg6h68rKY7Bpi9TyrL6
+	 PJaK9b5Rlr9D8cqdoiFQl7AE2KemcxjTb2YpVeuwUYL9y2HKGeuqt0LGp2M3nPzA1pxPQ
+	 0HnBJPgaWWpTdfafnknCSk7MBAG3AvzXUy1MZjjqQps0MeNgos6pw3Jc/CqehozMqaVsN
+	 dZiggj/9XfS684cDOkPW2QE67d39boGk3nngQG5aSRb/15ON3XOcLWT06dFhSM+Bu6tC2
+	 cpoLQUsMssfN7T2kk3lm5EfmGDj/PZnwiBdGYygd+hfTeFRPcPCgGYlbS7MND4M61wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="AiOOus/d";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iObP5ifB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4ECFB606A31A;
-	Sat, 12 Dec 2026 05:42:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 599F5606A32D;
+	Sat, 12 Dec 2026 22:17:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AiOOus/d
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E84F1F01562;
-	Sat, 12 Dec 2026 05:42:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iObP5ifB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EEE7A1F00936;
+	Sat, 12 Dec 2026 22:17:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797054176;
-	bh=4QhJ+X0l9qqRZugDjpR26puMfVLit0atqdyTMtW3Arc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=AiOOus/d941lYz+2OKglVZ6QqWv9HIyx0v6xPiBId7rX8ep5BehBNjQULm5PWe6I/
-	 7itrs60Tx0ZN/au4/FM7JAyxepWkFnTafzi5+2J4meH/t05EyHmz2JBL/MPMBkATAZ
-	 6gnyXZwgLQdqADgYs/TDLMYU5kbO3DASLgmF7NN6IWEwAQfaKbKxNgxv/dJJY86bOy
-	 Y4d++bfrVFpG8xyH9Bv9vXVQ20ae9fp/77ujNxBpvcmKFJlMWH+MxJGKP2auvlZAPL
-	 hROvDgRStlfkLmibPUxGkFGELPhmynppqb606tqMatN65LZc/Klxc+0LaSvqsuouma
-	 t1LRM0j6Y57xQ==
-Date: Fri, 11 Dec 2026 21:42:55 -0800
+	s=k20260515; t=1797113875;
+	bh=M9pozrmetGJ/zypzlDSELe2VBfgxl3Bn/HD4J5dhUCg=;
+	h=From:To:Cc:Subject:Date;
+	b=iObP5ifB1BVEy6Xy8z8o1qFJEBRnAV5VuEUUszK9Pk4TqEBJCRoc0iN8SICGsV64o
+	 /RdFb9nBXnEyJ+tIIXAgACaEDZrW0r5b1NM8n/DQAvWSx3bFwlPIss/1pAvwSAT8dC
+	 WnpSw5CGlEd2zYWtVkkeft5tOMufSDZIkwiiDPzwFujrnGJ5QT2vP3m9bgyTof7Nm6
+	 DLAIflFWL8MU6sDNU949Kzwsr4dD6lVSG1hwM7xjstQ++a29YMPY+4JDGMcDVnCJh6
+	 mBNcyMN0Vo+HGNwUr13ehxIlLyBMfeylOEM80yLunOjwgy5W1Y6V6Bxf+vNaeDU9cl
+	 LyuBXWQ60MfGA==
 From: Eric Biggers <ebiggers@kernel.org>
-To: fsverity@lists.linux.dev
-Cc: linux-ext4@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net,
-	linux-btrfs@vger.kernel.org, linux-xfs@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	Andrey Albershteyn <aalbersh@kernel.org>,
-	Christoph Hellwig <hch@lst.de>, stable@vger.kernel.org
-Subject: Re: [PATCH] fsverity: Hold inode lock while building the Merkle tree
-Message-ID: <20261212054255.GA15794@sol>
-References: <20261209231745.53819-1-ebiggers@kernel.org>
+To: fstests@vger.kernel.org
+Cc: fsverity@lists.linux.dev,
+	Eric Biggers <ebiggers@kernel.org>
+Subject: [PATCH xfstests] generic/572: remove check for EBUSY
+Date: Sat, 12 Dec 2026 14:17:01 -0800
+Message-ID: <20261212221701.266611-1-ebiggers@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc0.2.g460126620f
 X-Mailing-List: fsverity@lists.linux.dev
 List-Id: <fsverity.lists.linux.dev>
 List-Post: <mailto:fsverity@lists.linux.dev>
@@ -59,61 +56,72 @@ List-Unsubscribe: <mailto:fsverity+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:fsverity+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209231745.53819-1-ebiggers@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 09, 2026 at 03:17:45PM -0800, Eric Biggers wrote:
-> FS_IOC_ENABLE_VERITY drops i_rwsem while building the Merkle tree,
-> relying on deny_write_access() to keep the file from changing.
-> 
-> However, that doesn't exclude operations that take i_rwsem without
-> needing a writable fd.  Some of these are available to the file owner
-> (or, in the case of F2FS_IOC_SET_PIN_FILE, to anyone who can open the
-> file) and interfere with enabling verity:
-> 
-> - On ext4, clearing EXT4_EXTENTS_FL on a small file converts it to
->   indirect block mapping.  Yet, enabling verity still completes.  The
->   next time the inode is loaded, EXT4_ERROR_INODE() is called, which can
->   remount the filesystem read-only or panic.
-> 
-> - On f2fs, F2FS_COMPR_FL or F2FS_IOC_SET_PIN_FILE can be set on a file
->   that has no blocks allocated yet.  That flips its compression or
->   pinning state while the Merkle tree is being written.
-> 
-> Also, ext4 and f2fs write the Merkle tree using buffered writes to the
-> pagecache.  That isn't safe without i_rwsem; e.g., concurrently changing
-> EXT4_JOURNAL_DATA_FL can corrupt the journal or the tree.
-> 
-> Fix this by holding i_rwsem from ->begin_enable_verity() through
-> ->end_enable_verity().
-> 
-> Since ->read_iter() takes i_rwsem for read for O_DIRECT on ext4 and
-> btrfs, read the file data using filemap_read() instead of
-> __kernel_read().  Note: a side effect is that these internal reads no
-> longer generate fsnotify access events or count towards I/O stats.
-> 
-> This reverses the original decision not to hold i_rwsem during the
-> build.  chmod, chown, unlink, O_DIRECT reads, etc. on the file will now
-> wait -- possibly long enough to trigger hung task warnings on very large
-> files.  That risk is accepted: correctness requires the lock, and
-> enabling verity is rare and normally done on files not otherwise in use.
-> 
-> A concurrent FS_IOC_ENABLE_VERITY on the same file no longer fails with
-> EBUSY, but rather waits on the lock (killably) then fails with EEXIST
-> (or continues on, if the first call failed).  This breaks xfstest
-> generic/572, which tests the EBUSY case and will need to be updated; it
-> isn't known to break any real users.  The now-unreachable EBUSY checks
-> in the filesystems will be removed by later commits.
-> 
-> Fixes: 3fda4c617e84 ("fs-verity: implement FS_IOC_ENABLE_VERITY ioctl")
-> Link: https://lore.kernel.org/r/20261209073318.GJ2380@sol
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Eric Biggers <ebiggers@kernel.org>
-> ---
-> 
-> This applies to v7.4-rc6.  It is targeting fsverity#for-current
+Remove the sub-test in generic/572 that tests that FS_IOC_ENABLE_VERITY
+fails with EBUSY when another task is already running
+FS_IOC_ENABLE_VERITY on the same file.
 
-Applied to https://git.kernel.org/pub/scm/fs/fsverity/linux.git/log/?h=for-current
+To fix various race conditions, the kernel needs to start holding the
+inode lock during FS_IOC_ENABLE_VERITY
+(https://lore.kernel.org/fsverity/20261209231745.53819-1-ebiggers@kernel.org/).
+As a side effect, a concurrent call will now wait until the first
+completes, which makes this sub-test take a long time (as it builds a
+Merkle tree over a 16 GiB sparse file) and then fail due to the error
+code being EEXIST rather than EBUSY.
 
-- Eric
+This change in userspace-visible behavior is necessary and is unlikely
+to break real use cases, so just update the test accordingly.
+
+Remove the sub-test rather than update it to check for EEXIST, since
+otherwise it would have a long execution time.  It could be updated to
+use a smaller file, but then it would become less likely to actually
+test concurrent use, and it would be redundant with the other sub-test
+in generic/572 that already checks that FS_IOC_ENABLE_VERITY fails with
+EEXIST when the file already has verity enabled.
+
+Signed-off-by: Eric Biggers <ebiggers@kernel.org>
+---
+ tests/generic/572     | 9 ---------
+ tests/generic/572.out | 3 ---
+ 2 files changed, 12 deletions(-)
+
+diff --git a/tests/generic/572 b/tests/generic/572
+index 97f99a53..3327ab3c 100755
+--- a/tests/generic/572
++++ b/tests/generic/572
+@@ -95,15 +95,6 @@ if (( elapsed > 5 )); then
+ 	echo "Failed to interrupt FS_IOC_ENABLE_VERITY ($elapsed seconds elapsed)"
+ fi
+ 
+-_fsv_scratch_begin_subtest "Enabling verity on file with verity already being enabled fails with EBUSY"
+-dd if=/dev/zero of=$fsv_file bs=1 count=0 seek=$((1 << 34)) status=none
+-start_time=$(date +%s)
+-$FSVERITY_PROG enable --block-size=$FSV_BLOCK_SIZE $fsv_file &
+-sleep 0.5
+-_fsv_enable $fsv_file |& filter_output
+-kill %1
+-wait
+-
+ _fsv_scratch_begin_subtest "verity file can't be opened for writing"
+ _fsv_create_enable_file $fsv_file >> $seqres.full
+ echo "* reading"
+diff --git a/tests/generic/572.out b/tests/generic/572.out
+index d703835b..ddd22876 100644
+--- a/tests/generic/572.out
++++ b/tests/generic/572.out
+@@ -24,9 +24,6 @@ ERROR: FS_IOC_ENABLE_VERITY failed on 'SCRATCH_MNT/file.fsv': Text file busy
+ 
+ # Enabling verity can be interrupted
+ 
+-# Enabling verity on file with verity already being enabled fails with EBUSY
+-ERROR: FS_IOC_ENABLE_VERITY failed on 'SCRATCH_MNT/file.fsv': Device or resource busy
+-
+ # verity file can't be opened for writing
+ * reading
+ * xfs_io writing, should be O_RDWR
+
+base-commit: 71641219a506ac62bfa231592394265ca812670e
+-- 
+2.98.0.rc0.2.g460126620f
+
