@@ -1,58 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797034987;
-	b=jJTHQ7k+2UUInqMO/Rlph7PbyUkcLOlWahNCfmBGcjAwYGF1aZXWwjx23qVCxPyCMYc5
-	 JoZZf2oFbtv2EhcQkeXgSKjxzYxfBr/h9BcLKs4dweZRFcNn1BL9am67lQwyZF+vzzWBa
-	 icfwSTOOhnEgrJynlV3IohVnFlIgx7Vqe1ytYlXS+35PIJGkLoub3evKa6zD+D2eO2xCq
-	 6ZS+gXy2sa4gR4pnqZnzYRQ+WNJsyF7GiMyhQlAeBKU97Kgtn7Fsux36WmtL5wyx1nVBM
-	 rsQRvKJAmWsgNJRBV0MuxWrB48rey6e6skadQNhgj4QxIaUANMjhauxg6qjm/iZf+2A==
+	t=1797054177;
+	b=JRdIt+Ri1UlZ5/j+B/Fdo3qKBKYWYMP2FK5fGnWy5vP7WbNCiqC6aOQzb5AViD8prDp3
+	 wmHomvDh4j0cEx2xFsFjM8tKZ/baPYfQxXhGh1kJ1yd58NS8iCxbiAUmV4ahN2TtTv7Cx
+	 VdlF6Skf6RsvJODKibMCnyHVDk3lFaO9agfFV4tePiPbbVWOWROyhxFS9aFKuP+nGAjpK
+	 s7VJUlwQR/zRgDF1OKmFOUv98hRhtkQgDAxLBxtfpq1g9rxiI7cedtvSTMs9VZQvkTf75
+	 oTFuZl2aUENfPiKBJ9Qt3izM96ycgb+DX4GWlOhNzj5gDL1rmtWO0N6/4VUfRtis/xw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797034987;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=zVX9td46tEuIFcjOW6oyvbT42QSkk7f/TWJ1AyFnu7s=;
-	b=kHz+a5OI3DlaQN1K0VVtGk2S/Y9Pu7eLGStfqg0bqLR2GW0DcibxEE5TgyvR8sdVJNTA
-	 KrmhfSwDymVHuzBgqIBP+gsd13CLLl3osSabNeRGIL2+HyOzoTdPHJitpqp/S7MFCFZfT
-	 AMohZjPzIvi52XuW9hA3NwovxVRaIVIPYMKEa9CaqMuCQ0dZd4B06u0bXHaw3vz4y8Qi5
-	 VdZZMKsLZ5j/VrJSYTNT40sZYOWGTCSKfMvGIk1vi81JTH1UA9yzo2g7USotupFYP/PLD
-	 v2jHa10CSKbWTp0KJS3UOMs/vlsHSnyn7Cbp6T/Kwb/tLyCjNu7ukXgOj7D1W0wO17Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797054177;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=4QhJ+X0l9qqRZugDjpR26puMfVLit0atqdyTMtW3Arc=;
+	b=Yh2M5oT+qyluaBEDG1tu05HBZKciZUbTpVzboGiHJpjgiK+txgXqpz6LN3526VzzOKt9
+	 VC5A7qTw8nFSFyD2NV6t2EtI6ZZBH9H+Cgn9ApwMhuEpv/tILyNBB2lIiqCUpeX1Nf116
+	 Q3c2dh5JyaDgt+UuNV4lp5snoOlzrrgsGsvDeitOy9Ec7qMlRpy0Dv6zURpdFmsZVcYHF
+	 rm35x9gSN3Vp9tOYf6MOUSoTnTBeFfbbg8D3Fu7WhnKz+8JPOlAizYWOEZYcixmHHY1dJ
+	 o6+vlAaKBk+DdQjO4bG+WdqGfGrvImLXGhP+34v0VT1y8ZsQQaVeLICzTYxMWUQ8OnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NnFuSMas;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="AiOOus/d";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29ED0606A31A;
-	Sat, 12 Dec 2026 00:23:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4ECFB606A31A;
+	Sat, 12 Dec 2026 05:42:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NnFuSMas
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 16A2D1F00936;
-	Sat, 12 Dec 2026 00:23:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AiOOus/d
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E84F1F01562;
+	Sat, 12 Dec 2026 05:42:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797034986;
-	bh=zVX9td46tEuIFcjOW6oyvbT42QSkk7f/TWJ1AyFnu7s=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NnFuSMas+sl6LVQ5TPLJ1x4hQhGt6vtMyNPGddxb5GORaIIz1FZzexXfwXnX6fWm1
-	 QvSRD8aQzZtMWQSt7tuN3nz21y07Z1kbI+qFihh16BPZ4XvXODu9YDUymrkQN9ycSH
-	 YUYMTXuh4GTbF5U+jl0LFTGF6Wr6SGSgRYBIKIFQwGCEDXcLiMTACp4WYlFe0hc0rj
-	 RwHM9QYWKAsnQigBhTa2tW51rPbAwK2eRUfDAx3Ukjq+GxG51tkQ+WD1jfe06T+H9D
-	 kKTeCZOxNv0C+zIjFPm4uSaBaA3k9NHHZ3djEExg3jUa925S2nrw2P/nsX2jSVOQZQ
-	 Udhce+rAgoh+g==
-Message-ID: <sashiko-outbox-264801@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v22 20/26] xfs: add fs-verity support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Andrey Albershteyn" <aalbersh@kernel.org>, linux-ext4 <linux-ext4@vger.kernel.org>, "Eric
- Biggers" <ebiggers@kernel.org>, "Christoph Hellwig" <hch@lst.de>, "Carlos
- Maiolino" <cem@kernel.org>, fsverity <fsverity@lists.linux.dev>
-Cc: "Christian Brauner" <brauner@kernel.org>, david@fromorbit.com, dsterba@suse.cz, tytso@mit.edu
-In-Reply-To: <20261211233232.76047-21-aalbersh@kernel.org>
-References: <20261211233232.76047-1-aalbersh@kernel.org>
- <20261211233232.76047-21-aalbersh@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797054176;
+	bh=4QhJ+X0l9qqRZugDjpR26puMfVLit0atqdyTMtW3Arc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=AiOOus/d941lYz+2OKglVZ6QqWv9HIyx0v6xPiBId7rX8ep5BehBNjQULm5PWe6I/
+	 7itrs60Tx0ZN/au4/FM7JAyxepWkFnTafzi5+2J4meH/t05EyHmz2JBL/MPMBkATAZ
+	 6gnyXZwgLQdqADgYs/TDLMYU5kbO3DASLgmF7NN6IWEwAQfaKbKxNgxv/dJJY86bOy
+	 Y4d++bfrVFpG8xyH9Bv9vXVQ20ae9fp/77ujNxBpvcmKFJlMWH+MxJGKP2auvlZAPL
+	 hROvDgRStlfkLmibPUxGkFGELPhmynppqb606tqMatN65LZc/Klxc+0LaSvqsuouma
+	 t1LRM0j6Y57xQ==
+Date: Fri, 11 Dec 2026 21:42:55 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: fsverity@lists.linux.dev
+Cc: linux-ext4@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net,
+	linux-btrfs@vger.kernel.org, linux-xfs@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	Andrey Albershteyn <aalbersh@kernel.org>,
+	Christoph Hellwig <hch@lst.de>, stable@vger.kernel.org
+Subject: Re: [PATCH] fsverity: Hold inode lock while building the Merkle tree
+Message-ID: <20261212054255.GA15794@sol>
+References: <20261209231745.53819-1-ebiggers@kernel.org>
 X-Mailing-List: fsverity@lists.linux.dev
 List-Id: <fsverity.lists.linux.dev>
 List-Post: <mailto:fsverity@lists.linux.dev>
@@ -62,85 +59,61 @@ List-Unsubscribe: <mailto:fsverity+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:fsverity+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 00:23:05 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209231745.53819-1-ebiggers@kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] xfs: xfs_fsverity_end_enable() sets S_VERITY without
-  XFS_MMAPLOCK_EXCL
---
+On Wed, Dec 09, 2026 at 03:17:45PM -0800, Eric Biggers wrote:
+> FS_IOC_ENABLE_VERITY drops i_rwsem while building the Merkle tree,
+> relying on deny_write_access() to keep the file from changing.
+> 
+> However, that doesn't exclude operations that take i_rwsem without
+> needing a writable fd.  Some of these are available to the file owner
+> (or, in the case of F2FS_IOC_SET_PIN_FILE, to anyone who can open the
+> file) and interfere with enabling verity:
+> 
+> - On ext4, clearing EXT4_EXTENTS_FL on a small file converts it to
+>   indirect block mapping.  Yet, enabling verity still completes.  The
+>   next time the inode is loaded, EXT4_ERROR_INODE() is called, which can
+>   remount the filesystem read-only or panic.
+> 
+> - On f2fs, F2FS_COMPR_FL or F2FS_IOC_SET_PIN_FILE can be set on a file
+>   that has no blocks allocated yet.  That flips its compression or
+>   pinning state while the Merkle tree is being written.
+> 
+> Also, ext4 and f2fs write the Merkle tree using buffered writes to the
+> pagecache.  That isn't safe without i_rwsem; e.g., concurrently changing
+> EXT4_JOURNAL_DATA_FL can corrupt the journal or the tree.
+> 
+> Fix this by holding i_rwsem from ->begin_enable_verity() through
+> ->end_enable_verity().
+> 
+> Since ->read_iter() takes i_rwsem for read for O_DIRECT on ext4 and
+> btrfs, read the file data using filemap_read() instead of
+> __kernel_read().  Note: a side effect is that these internal reads no
+> longer generate fsnotify access events or count towards I/O stats.
+> 
+> This reverses the original decision not to hold i_rwsem during the
+> build.  chmod, chown, unlink, O_DIRECT reads, etc. on the file will now
+> wait -- possibly long enough to trigger hung task warnings on very large
+> files.  That risk is accepted: correctness requires the lock, and
+> enabling verity is rare and normally done on files not otherwise in use.
+> 
+> A concurrent FS_IOC_ENABLE_VERITY on the same file no longer fails with
+> EBUSY, but rather waits on the lock (killably) then fails with EEXIST
+> (or continues on, if the first call failed).  This breaks xfstest
+> generic/572, which tests the EBUSY case and will need to be updated; it
+> isn't known to break any real users.  The now-unreachable EBUSY checks
+> in the filesystems will be removed by later commits.
+> 
+> Fixes: 3fda4c617e84 ("fs-verity: implement FS_IOC_ENABLE_VERITY ioctl")
+> Link: https://lore.kernel.org/r/20261209073318.GJ2380@sol
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Eric Biggers <ebiggers@kernel.org>
+> ---
+> 
+> This applies to v7.4-rc6.  It is targeting fsverity#for-current
 
-commit b82b99155e3ab3d9c9dec8efe7bbf7d3371077f6
-Author: Andrey Albershteyn <aalbersh@kernel.org>
+Applied to https://git.kernel.org/pub/scm/fs/fsverity/linux.git/log/?h=for-current
 
-xfs: add fs-verity support
-
-This commit wires up XFS fs-verity operations to store the Merkle tree
-and verity descriptor past EOF in the inode data fork, and blocks
-incompatible operations such as pNFS layouts and reflink destinations
-on verity files.
-
-> diff --git a/fs/xfs/xfs_fsverity.c b/fs/xfs/xfs_fsverity.c
-> index a20bce1d8d3ec..5a6779ba00cfa 100644
-> --- a/fs/xfs/xfs_fsverity.c
-> +++ b/fs/xfs/xfs_fsverity.c
-
-[ ... ]
-
-> +static int
-> +xfs_fsverity_end_enable(
-> +	struct file		*file,
-> +	const void		*desc,
-> +	size_t			desc_size,
-> +	u64			merkle_tree_size)
-> +{
-
-[ ... ]
-
-> +	error =3D xfs_trans_commit(tp);
-> +	if (error)
-> +		ip->i_diflags2 &=3D ~XFS_DIFLAG2_VERITY;
-> +	xfs_iunlock(ip, XFS_ILOCK_EXCL);
-> +	if (error)
-> +		goto out;
-> +
-> +	inode_set_flags(inode, S_VERITY, S_VERITY);
-> +	return error;
-
-[Severity: Medium]
-Can setting S_VERITY without holding XFS_MMAPLOCK_EXCL race with concurrent
-mmap read faults?
-
-Read-only mmap faults only hold XFS_MMAPLOCK_SHARED across
-xfs_vm_read_folio(), while enable_verity() publishes vi via
-fsverity_set_info() before calling xfs_fsverity_end_enable():
-
-CPU0                              CPU1
-enable_verity()
-  /* holds XFS_IOLOCK_EXCL */
-  fsverity_set_info(vi)
-  xfs_fsverity_end_enable()
-                                  xfs_filemap_fault()
-                                    /* holds XFS_MMAPLOCK_SHARED */
-                                    xfs_vm_read_folio()
-                                      xfs_get_iomap_read_ops()
-                                        /* S_VERITY clear */
-    inode_set_flags(..., S_VERITY)
-                                      iomap_read_folio()
-                                        fsverity_get_info()
-                                          /* sees S_VERITY, gets vi */
-                                        submit_read()  <-- wrong ops/bioset
-
-On devices with integrity checksums, xfs_vm_read_folio() picks
-&xfs_iomap_read_ops (using iomap_ioend_bioset) while xfs_ioend_submit_read()
-sees vi and queues verification, pinning iomap_ioend_bioset bios across
-Merkle tree reads and risking mempool exhaustion deadlock.
-
-On non-integrity devices, iomap_bio_submit_read() is used instead of the
-verity read ops, bypassing fsverity_verify_bio() on the newly faulted data.
-Acquiring XFS_MMAPLOCK_EXCL around inode_set_flags() after unlocking
-XFS_ILOCK_EXCL closes the race while preserving lock order.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211233232.7604=
-7-1-aalbersh@kernel.org?part=3D20
+- Eric
