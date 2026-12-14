@@ -1,48 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797257892;
-	b=BN6Dg5yYjoWL506OyVyQMEG83SDvfQkUcVc7a4n4BkndEOHfNNMkM59NXxhlqPUabhwH
-	 7Qq4uZN8JTkB2+v+aDVVOfpO1o521fQ2vzK4MOAF8tgGgjBR7lDxWvIzxdX2G6YOUTCuR
-	 y3bZu00ONjx4ftlKrKpfNtczlm28BtgGO6eSolmRyL0PThgeLurETZY+o8dPm8uzqEt7c
-	 2aXk3OalJ5KBxMqAAhPC9dmISTBor0Fa2392RnAyUjQ8C9ZxGH+kZN5ZzKgp/k8U41FPH
-	 eRKK9Zrv7JtUZtcGHBxRnkcvbIJVBS0LFz3L2OftOXPhTYOUAZdrDwe8wNKXItuEsKg==
+	t=1797259575;
+	b=pH3oDVxLJmw3SQx2ZhEAqj5H1t5SxaQluIkm3UGMBODmAR80+WZAgTf9lax+rdhsb9Gk
+	 2WF6iqUwOax9vhypcMdHnmalbmKimx7otjDbRaxYoMbURuq9LF4J/lolPDsicqPB4/Amq
+	 8rZBff0F14jdD1X8AZHKauDCjSCxrDTGwuRU0TYaRilRP7eIMEBxCKA/XebSB4rxx3YuH
+	 0XOkVVXRwANKrdTbX4EJfc4y69cZiUKpCn5C/6lcs0mLjjJSfJ7BSV5K6plzmaK14Wu05
+	 zOrKQonMBZuexcfbNt3EhbtqsuYd2xTw/yOuQvZM38VwyC3eKAlkMKZKHVoyiz7CHzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797257892;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=0D5XM0wx8NFB2CeP9cI48dsCt1nlszOVfcJ/cmT/ycg=;
-	b=d+5y39TAM9e1M7dr5uvQFLQWI1EgYNCgRV9dyzByISQdYxzjpStOiwqirY7jEBN61wxC
-	 vKcHCEVsEj8+zcH69p5zWF5DtNch8pDRmrX1DjNiKAYS8/dJ50guu8/a4nT2y/PqU4ld9
-	 dFfF4a5Zl08CBU6F+RcH91gtLM+NMIhlcMvs6kEdC4EIeFPT1w1TjxgiusMatf55Tkc3U
-	 WWWl8qc59f2FAsqrTNWMO6by0cRHNg09ChGn5RUfFSr/aFVCiFLxN8/CygOJ9a3J1R5ck
-	 r4WcBHDiJeX1pOABSXbehPi19B22p4LWQ3mZ013BA5QQrdyXyyjbxGtu4sg7G03frrg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797259575;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-SRS-Rewrite;
+	bh=bgmi5IwVB5mHZy+QBGsRWwbirv5zmFCYkmEhLNUAP5M=;
+	b=BGoxv3CwQQ37yYO23/6tFyNyfG9KPZvTmlU3v24cMYsO94hxtcumra6JUXTAlweEGEZQ
+	 mOMlDo/AUyTs991ccqOysH3eKvGcsg6SHpUgYAAYu7O0O5KV6PYxMMwRavHav/y/jaCEw
+	 bT+xywQ19EuQdnlgSS1Rg+Vj/kiuv9zG0Q81Z+CFYgPUJnFPuWNOTxLSB/mAl9MEKb51X
+	 D7Qt6OaFKbuVdddNr/KFUsIH5cE+oxYyEGlGvPxitgyaa5vmCPCPhcBXxK7ybQEChkJtX
+	 q+OeGWddJoBSqYjEJJJfxauF9B7BPRQZoP9FSly4jvtvcpJsv+QsdK3IGA/qMh6PhAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lst.de;
-	spf=pass smtp.mailfrom=lst.de;
-	arc=none smtp.remote-ip=213.95.11.211
-Received: from verein.lst.de (verein.lst.de [213.95.11.211])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=fail header.from=lst.de;
+	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b="YEjP/VCa";
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3DF0606A682;
-	Mon, 14 Dec 2026 14:18:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3DF0606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
-Received: by verein.lst.de (Postfix, from userid 2407)
-	id B01E068C7B; Mon, 14 Dec 2026 15:18:06 +0100 (CET)
-Date: Mon, 14 Dec 2026 15:18:06 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FF59606AB4C;
+	Mon, 14 Dec 2026 14:46:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FF59606AB4C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=lst.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YEjP/VCa
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:
+	Content-ID:Content-Description:In-Reply-To:References;
+	bh=bgmi5IwVB5mHZy+QBGsRWwbirv5zmFCYkmEhLNUAP5M=; b=YEjP/VCaJvz3S7uqdYcznl8unu
+	sMlJHsjwQckl/vLV4EUdaewbrIq6zIThfM4/WiAEGzgXGT+tldVDVt96yXkvHPdPSnQmQDMwite5d
+	aKtCfoMZbX1kHXYpmpZ+h7tRNDyY2yzPXokRtYHihijRIVOpklDBCFqHJGhWVbT5c/W62UC0CJU28
+	eqRsD55KbHCMehfl0ZtsDAQAlZT8GhWpB/8A+Z4liAa9mmOgTGNllP67EpuJkvRvr5Ttt4UNjhYMT
+	t/ivuRWzLnP9eYrYEvfTdOZ3tE4UoBvRrWFze/WxKEjndGjRDu95uugbDqYz2+wQUNta/mGqF1/Ak
+	cqzyEBng==;
+Received: from 2a02-8389-2301-9f00-31e8-efb6-e973-61ca.cable.dynamic.v6.surfer.at ([2a02:8389:2301:9f00:31e8:efb6:e973:61ca] helo=localhost)
+	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xd7Jc-00000007sA4-3CPl;
+	Mon, 14 Dec 2026 14:46:13 +0000
 From: Christoph Hellwig <hch@lst.de>
-To: Andrey Albershteyn <aalbersh@kernel.org>
-Cc: Christoph Hellwig <hch@lst.de>, sashiko-reviews@lists.linux.dev,
-	linux-ext4 <linux-ext4@vger.kernel.org>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Carlos Maiolino <cem@kernel.org>,
-	fsverity <fsverity@lists.linux.dev>,
-	Christian Brauner <brauner@kernel.org>, david@fromorbit.com,
-	dsterba@suse.cz, tytso@mit.edu
-Subject: Re: [PATCH v22 12/26] xfs: introduce fsverity on-disk changes
-Message-ID: <20261214141806.GA32380@lst.de>
-References: <20261211233232.76047-1-aalbersh@kernel.org> <20261211233232.76047-13-aalbersh@kernel.org> <sashiko-outbox-264764@kernel.org> <20261214074759.GE8589@lst.de> <ax_HDrws2kG5qDfv@aalbersh-thinkpadx1carbongen13.rmtcz.csb>
+To: Eric Biggers <ebiggers@kernel.org>,
+	Christian Brauner <brauner@kernel.org>
+Cc: Al Viro <viro@zeniv.linux.org.uk>,
+	Jan Kara <jack@suse.cz>,
+	"Theodore Ts'o" <tytso@mit.edu>,
+	Andrey Albershteyn <aalbersh@kernel.org>,
+	linux-fsdevel@vger.kernel.org,
+	linux-ext4@vger.kernel.org,
+	fsverity@lists.linux.dev
+Subject: improve the fsverity workqueue offloading
+Date: Mon, 14 Dec 2026 15:45:39 +0100
+Message-ID: <20261214144609.436320-1-hch@lst.de>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: fsverity@lists.linux.dev
 List-Id: <fsverity.lists.linux.dev>
 List-Post: <mailto:fsverity@lists.linux.dev>
@@ -52,27 +70,25 @@ List-Unsubscribe: <mailto:fsverity+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:fsverity+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ax_HDrws2kG5qDfv@aalbersh-thinkpadx1carbongen13.rmtcz.csb>
-User-Agent: Mutt/1.5.17 (2007-11-01)
+Content-Transfer-Encoding: 8bit
+X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
 
-On Mon, Dec 14, 2026 at 12:25:53PM +0100, Andrey Albershteyn wrote:
-> hmm not sure I'm following, why do we want xfs-controlled constant?
-> 
-> The XFS_FSVERITY_LARGEST_FILE_FSB() is runtime check - how big of a
-> file we can open while having enough page cache space for merkle
-> tree to fit.
-> 
-> The XFS_FSVERITY_MAX_DI_SIZE is the largest file size XFS supports
-> on-disk for fsverity. We can have it on-disk, we know that it's not
-> corrupt, but we can not open it (due to first constant).
-> 
-> The first one is 64-bit/32-bit guard for page cache, what we can fit
-> in there. This one don't need to be in xfs_format.h, it can be
-> moved out from libxfs.
+Hi Eric,
 
-Oh, ok.  I thought it was the on-disk limit.  If it is just an in-memory
-limit, the sashiko suggestion to move it out of xfs_format.h makes
-perfect sense.
+this series adds core fsverity code to queue up a bio on read workqueue
+without having to allocate a separate structure with a work_struct,
+based on the block layer bio task offloading.  This is then used to
+fix the buffer_head code to not potentially skip the verification under
+memory pressure and to significantly simplify the ext4 and pending
+iomap fsverity code.  I also looked into converting f2fs, but because
+f2fs already has a read_context for decompression there is no big
+instant benefit.
 
+Diffstat:
+ fs/buffer.c              |   53 +++++++++++--------------------
+ fs/ext4/ext4.h           |    2 -
+ fs/ext4/readpage.c       |   80 ++---------------------------------------------
+ fs/ext4/super.c          |    9 -----
+ fs/verity/verify.c       |   75 ++++++++++++++++++++++++++++++++++++++++++++
+ include/linux/fsverity.h |    1 
+ 6 files changed, 101 insertions(+), 119 deletions(-)
