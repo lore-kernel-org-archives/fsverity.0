@@ -1,52 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797113875;
-	b=ig/IdWyZlVAndp7LpBu2MAnB4+eHfs8IOYUA6IKW1vIu8mZvc1eBjjZcDRwYU72h1Lsy
-	 fhl7dfrl5tSsqM6d/z9IZQ+MXp+m07QH/M9EPyKuZCy61qdUvIX1by7O19grfQbmbyc+o
-	 erPzVwmJiX0ruGr47m1a2MKq6EeaQ5jILfEPkKQARYjE0ZO0g6/Xrvai/+dogawxL3PLN
-	 6vvStLmAsPUBmQI8AsdPm5ZZLq58xewkXbUFi23rRL4vAgdmoAzdcmqDvYDkrZZVYH7JA
-	 bhAZzvI468mVxMlMBUXnuvoIYnQP+kfKjhXET16659NpwJPKuODybn9qsOkjw1QmhBw==
+	t=1797234301;
+	b=tbgY0WDfWtwyOhDPinGfxWMVI0d5ku1iyEp3u+RDhfwgUtYbCm0qOebYUZhV1YZ0h+P4
+	 h001Kk/Y5/Y7mrijDo6Ow5xrO4mgSyl7YjX5f13kxr0NE/AHX1Nt4lsUKZhVqKnNm07KC
+	 j3t5ZRMswl/RbcxmP2JaxPpg2+zW5g5C36jq6QNlKNPlrGKZzwl/Gd5YeOeWX8/OxobQl
+	 rxonGOG0vjubmhVw4ZEAAzjLJWVyijgmT43U+AgvvZWReDwVmFXWUso8ZeHoeDvS3cknS
+	 EJIIwhZQoIaUvKqVkk7io3WLIU7BDgDBRiURTfTp/XDguMWcs6lCpXTc/SSefJbpVwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797113875;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=M9pozrmetGJ/zypzlDSELe2VBfgxl3Bn/HD4J5dhUCg=;
-	b=xiu+AA63k6zoXuJ6VF8rntKA84PNVI8aE4Eam+ynajHt8t1t+Jg6h68rKY7Bpi9TyrL6
-	 PJaK9b5Rlr9D8cqdoiFQl7AE2KemcxjTb2YpVeuwUYL9y2HKGeuqt0LGp2M3nPzA1pxPQ
-	 0HnBJPgaWWpTdfafnknCSk7MBAG3AvzXUy1MZjjqQps0MeNgos6pw3Jc/CqehozMqaVsN
-	 dZiggj/9XfS684cDOkPW2QE67d39boGk3nngQG5aSRb/15ON3XOcLWT06dFhSM+Bu6tC2
-	 cpoLQUsMssfN7T2kk3lm5EfmGDj/PZnwiBdGYygd+hfTeFRPcPCgGYlbS7MND4M61wg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797234301;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
+	bh=lu82gg87BV+XYI3n3YL/2MXbRgCw04q2tMDboPrItfk=;
+	b=405jaoNkyD9YCvD2Ez0pZjG9lTAa0uOQobIZP5vfZHXLLONFjesMIcyBi0NOfMq/IO9n
+	 BmJZ56An3dzT9Jf1fher9zabJtekY9M/ShrHg6lwPk4Ouf141POP+nBMM8S18NXHSaSEQ
+	 opOHux5Omao7IbxPBnfroyR4+py8GYTGD/7MeBuQuuVFKlIGfWTPFP1wAqom5Zxyakhpv
+	 GZ/1kJlOV+SQbB2adbK+1jg8dpFtD7AEADpBaBlDT0Wdd6aMS67IGoT6ufefRNlBjppht
+	 GxnZV0GaSGdIs5TB44sQf5a56CMn/tJmCabOpnJWyu6PvJgDQhc73sCvohzdBmjNLTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iObP5ifB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=lst.de;
+	spf=pass smtp.mailfrom=lst.de;
+	arc=none smtp.remote-ip=213.95.11.211
+Received: from verein.lst.de (verein.lst.de [213.95.11.211])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 599F5606A32D;
-	Sat, 12 Dec 2026 22:17:55 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iObP5ifB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EEE7A1F00936;
-	Sat, 12 Dec 2026 22:17:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797113875;
-	bh=M9pozrmetGJ/zypzlDSELe2VBfgxl3Bn/HD4J5dhUCg=;
-	h=From:To:Cc:Subject:Date;
-	b=iObP5ifB1BVEy6Xy8z8o1qFJEBRnAV5VuEUUszK9Pk4TqEBJCRoc0iN8SICGsV64o
-	 /RdFb9nBXnEyJ+tIIXAgACaEDZrW0r5b1NM8n/DQAvWSx3bFwlPIss/1pAvwSAT8dC
-	 WnpSw5CGlEd2zYWtVkkeft5tOMufSDZIkwiiDPzwFujrnGJ5QT2vP3m9bgyTof7Nm6
-	 DLAIflFWL8MU6sDNU949Kzwsr4dD6lVSG1hwM7xjstQ++a29YMPY+4JDGMcDVnCJh6
-	 mBNcyMN0Vo+HGNwUr13ehxIlLyBMfeylOEM80yLunOjwgy5W1Y6V6Bxf+vNaeDU9cl
-	 LyuBXWQ60MfGA==
-From: Eric Biggers <ebiggers@kernel.org>
-To: fstests@vger.kernel.org
-Cc: fsverity@lists.linux.dev,
-	Eric Biggers <ebiggers@kernel.org>
-Subject: [PATCH xfstests] generic/572: remove check for EBUSY
-Date: Sat, 12 Dec 2026 14:17:01 -0800
-Message-ID: <20261212221701.266611-1-ebiggers@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc0.2.g460126620f
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 216AE606A327
+	for <fsverity@lists.linux.dev>; Mon, 14 Dec 2026 07:44:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 216AE606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
+Received: by verein.lst.de (Postfix, from userid 2407)
+	id D78E568BEB; Mon, 14 Dec 2026 08:44:55 +0100 (CET)
+Date: Mon, 14 Dec 2026 08:44:55 +0100
+From: Christoph Hellwig <hch@lst.de>
+To: Andrey Albershteyn <aalbersh@kernel.org>
+Cc: fsdevel <linux-fsdevel@vger.kernel.org>,
+	linux-ext4 <linux-ext4@vger.kernel.org>,
+	linux-btrfs <linux-btrfs@vger.kernel.org>,
+	linux-f2fs <linux-f2fs-devel@lists.sourceforge.net>,
+	Eric Biggers <ebiggers@kernel.org>, Christoph Hellwig <hch@lst.de>,
+	Carlos Maiolino <cem@kernel.org>,
+	fsverity <fsverity@lists.linux.dev>,
+	linux-xfs <linux-xfs@vger.kernel.org>,
+	Christian Brauner <brauner@kernel.org>, david@fromorbit.com
+Subject: Re: [PATCH v22 04/26] fs,fsverity: add I_VERITY_BUILDING inode
+ state flag
+Message-ID: <20261214074455.GA8589@lst.de>
+References: <20261211233232.76047-1-aalbersh@kernel.org> <20261211233232.76047-5-aalbersh@kernel.org>
 X-Mailing-List: fsverity@lists.linux.dev
 List-Id: <fsverity.lists.linux.dev>
 List-Post: <mailto:fsverity@lists.linux.dev>
@@ -56,72 +55,40 @@ List-Unsubscribe: <mailto:fsverity+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:fsverity+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211233232.76047-5-aalbersh@kernel.org>
+User-Agent: Mutt/1.5.17 (2007-11-01)
 
-Remove the sub-test in generic/572 that tests that FS_IOC_ENABLE_VERITY
-fails with EBUSY when another task is already running
-FS_IOC_ENABLE_VERITY on the same file.
+On Sat, Dec 12, 2026 at 12:32:10AM +0100, Andrey Albershteyn wrote:
+>  	trace_fsverity_enable(inode, &params);
+>  
+> +	if (fsverity_is_building(inode)) {
+> +		err = -EBUSY;
+> +		goto out;
+> +	}
 
-To fix various race conditions, the kernel needs to start holding the
-inode lock during FS_IOC_ENABLE_VERITY
-(https://lore.kernel.org/fsverity/20261209231745.53819-1-ebiggers@kernel.org/).
-As a side effect, a concurrent call will now wait until the first
-completes, which makes this sub-test take a long time (as it builds a
-Merkle tree over a 16 GiB sparse file) and then fail due to the error
-code being EEXIST rather than EBUSY.
+As pointed out by Sashiko the unlocked test is kinda racy.  But with
+the new locking from Eric, we probably don't really need it anyway.
 
-This change in userspace-visible behavior is necessary and is unlikely
-to break real use cases, so just update the test accordingly.
+>  	err = vops->begin_enable_verity(filp);
+> -	if (err)
+> +	if (!err) {
+> +		spin_lock(&inode->i_lock);
+> +		inode_state_set(inode, I_VERITY_BUILDING);
+> +		spin_unlock(&inode->i_lock);
+> +	} else {
+>  		goto out_unlock;
+> +	}
 
-Remove the sub-test rather than update it to check for EEXIST, since
-otherwise it would have a long execution time.  It could be updated to
-use a smaller file, but then it would become less likely to actually
-test concurrent use, and it would be redundant with the other sub-test
-in generic/572 that already checks that FS_IOC_ENABLE_VERITY fails with
-EEXIST when the file already has verity enabled.
+Not sure if I missed this last time, or it is new, but the structure
+here is a bit odd.  Please stick to the normal goto on error and not
+hide it in an else:
 
-Signed-off-by: Eric Biggers <ebiggers@kernel.org>
----
- tests/generic/572     | 9 ---------
- tests/generic/572.out | 3 ---
- 2 files changed, 12 deletions(-)
+	if (err)
+		goto out_unlock;
 
-diff --git a/tests/generic/572 b/tests/generic/572
-index 97f99a53..3327ab3c 100755
---- a/tests/generic/572
-+++ b/tests/generic/572
-@@ -95,15 +95,6 @@ if (( elapsed > 5 )); then
- 	echo "Failed to interrupt FS_IOC_ENABLE_VERITY ($elapsed seconds elapsed)"
- fi
- 
--_fsv_scratch_begin_subtest "Enabling verity on file with verity already being enabled fails with EBUSY"
--dd if=/dev/zero of=$fsv_file bs=1 count=0 seek=$((1 << 34)) status=none
--start_time=$(date +%s)
--$FSVERITY_PROG enable --block-size=$FSV_BLOCK_SIZE $fsv_file &
--sleep 0.5
--_fsv_enable $fsv_file |& filter_output
--kill %1
--wait
--
- _fsv_scratch_begin_subtest "verity file can't be opened for writing"
- _fsv_create_enable_file $fsv_file >> $seqres.full
- echo "* reading"
-diff --git a/tests/generic/572.out b/tests/generic/572.out
-index d703835b..ddd22876 100644
---- a/tests/generic/572.out
-+++ b/tests/generic/572.out
-@@ -24,9 +24,6 @@ ERROR: FS_IOC_ENABLE_VERITY failed on 'SCRATCH_MNT/file.fsv': Text file busy
- 
- # Enabling verity can be interrupted
- 
--# Enabling verity on file with verity already being enabled fails with EBUSY
--ERROR: FS_IOC_ENABLE_VERITY failed on 'SCRATCH_MNT/file.fsv': Device or resource busy
--
- # verity file can't be opened for writing
- * reading
- * xfs_io writing, should be O_RDWR
-
-base-commit: 71641219a506ac62bfa231592394265ca812670e
--- 
-2.98.0.rc0.2.g460126620f
+	spin_lock(&inode->i_lock);
+	inode_state_set(inode, I_VERITY_BUILDING);
+	spin_unlock(&inode->i_lock);
 
