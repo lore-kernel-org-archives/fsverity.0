@@ -1,57 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797247559;
-	b=poVXWWJkADgkNm1KyzV/YVCIhJHI5SzMLRF+0ZSuiS0Qh+T2dBZLTBIeQlFF9r9RBrHD
-	 kGTMHsdBoxiyswIA0oLi0FDTkV3bhAXIGpOLL4kHR9AAOhR2mIIpKxHHtWQjtLTYzU/9G
-	 M82/hXAcZRWn9sFaDFgz1oZJ/XIc8GNNqKMEm3RHpxKC+T6twJtHJUO+F22HPth/DeIPp
-	 HMui0xqJnEYIyvmwu9u3x/uxPrluz3eojRK3OfcMKdCqIZUMWv0TWESyDRUBpjY9btTGd
-	 xWVwPqnuxuAF9j/YvN5Vi33756zojgh55/yc5rw3Cke4cQ7/BfKUR8grHxDj10P18xg==
+	t=1797257892;
+	b=BN6Dg5yYjoWL506OyVyQMEG83SDvfQkUcVc7a4n4BkndEOHfNNMkM59NXxhlqPUabhwH
+	 7Qq4uZN8JTkB2+v+aDVVOfpO1o521fQ2vzK4MOAF8tgGgjBR7lDxWvIzxdX2G6YOUTCuR
+	 y3bZu00ONjx4ftlKrKpfNtczlm28BtgGO6eSolmRyL0PThgeLurETZY+o8dPm8uzqEt7c
+	 2aXk3OalJ5KBxMqAAhPC9dmISTBor0Fa2392RnAyUjQ8C9ZxGH+kZN5ZzKgp/k8U41FPH
+	 eRKK9Zrv7JtUZtcGHBxRnkcvbIJVBS0LFz3L2OftOXPhTYOUAZdrDwe8wNKXItuEsKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797247559;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=cECThPxWU7yJBclZdqV2RLQCNH4Mj4jz4U9KSOhe7qg=;
-	b=3gdV1zXfdD6Hs7ZWLuaNEzzLaU8N2tROy1I/JSgEMl54JXrYW/SrK1ULd2eS6G6gT2pK
-	 SxBzhlxsfyUzI0rRrJuHSa8PfmYPvEtl9hHmIniHoCJF74SAs1prKoH/qIR4tMQv6ie5g
-	 /b6iV5Jovcmsjtd8WIylTtQSX/AA6ma1+uXwsGKOS0pndPgoSZm4hWNOPesVS7wHqkICs
-	 sX88VdNQgDVgBZBnMo4aRD8zWKc/R7kB8IMod7mop1S/pRKnPBkj5aqtqLMek8EspYNkh
-	 SGIivG3eMCRvOlMh9p4a1dadgDzy7e7yti2rooQVSwMIzRlkgZH/Y8oxIedCjj0AKIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797257892;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
+	bh=0D5XM0wx8NFB2CeP9cI48dsCt1nlszOVfcJ/cmT/ycg=;
+	b=d+5y39TAM9e1M7dr5uvQFLQWI1EgYNCgRV9dyzByISQdYxzjpStOiwqirY7jEBN61wxC
+	 vKcHCEVsEj8+zcH69p5zWF5DtNch8pDRmrX1DjNiKAYS8/dJ50guu8/a4nT2y/PqU4ld9
+	 dFfF4a5Zl08CBU6F+RcH91gtLM+NMIhlcMvs6kEdC4EIeFPT1w1TjxgiusMatf55Tkc3U
+	 WWWl8qc59f2FAsqrTNWMO6by0cRHNg09ChGn5RUfFSr/aFVCiFLxN8/CygOJ9a3J1R5ck
+	 r4WcBHDiJeX1pOABSXbehPi19B22p4LWQ3mZ013BA5QQrdyXyyjbxGtu4sg7G03frrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZRfNqx+Y;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=lst.de;
+	spf=pass smtp.mailfrom=lst.de;
+	arc=none smtp.remote-ip=213.95.11.211
+Received: from verein.lst.de (verein.lst.de [213.95.11.211])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBE74606A68E;
-	Mon, 14 Dec 2026 11:25:59 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZRfNqx+Y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D6591F00936;
-	Mon, 14 Dec 2026 11:25:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797247559;
-	bh=cECThPxWU7yJBclZdqV2RLQCNH4Mj4jz4U9KSOhe7qg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ZRfNqx+Yo7q1gKQIHsQF2Ayq2njwAm016JKVczPRRa8kkGTDR1bms1rsMEYZb3/Bz
-	 azfovqNPq++SxrBjSBxj1BY7OR7i8S0pZ2g9y5wtAKzy6ZasxucOT19IOOEjpgLG4C
-	 2eAk6hGysw9+dCCOaJBGpuF/FNUMtsiNePxzrNTSSNvXZSnfDaUAIhXm881Xmi7mnY
-	 kLFqeAhxFymIxJ2W9ZOOaJQag5ytgiZwqfpK9FnR9mJg6OpiCmD320TnJz7og0+bOs
-	 mszU4qd7d1GuYQfgb/Ni36s6jYsIQII/iL9e0YkAzdIMP75hFfp08zdAmqG0r5LZvQ
-	 cTcwtrJorxjrA==
-Date: Mon, 14 Dec 2026 12:25:53 +0100
-From: Andrey Albershteyn <aalbersh@kernel.org>
-To: Christoph Hellwig <hch@lst.de>
-Cc: sashiko-reviews@lists.linux.dev, 
-	linux-ext4 <linux-ext4@vger.kernel.org>, Eric Biggers <ebiggers@kernel.org>, 
-	Carlos Maiolino <cem@kernel.org>, fsverity <fsverity@lists.linux.dev>, 
-	Christian Brauner <brauner@kernel.org>, david@fromorbit.com, dsterba@suse.cz, tytso@mit.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3DF0606A682;
+	Mon, 14 Dec 2026 14:18:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3DF0606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
+Received: by verein.lst.de (Postfix, from userid 2407)
+	id B01E068C7B; Mon, 14 Dec 2026 15:18:06 +0100 (CET)
+Date: Mon, 14 Dec 2026 15:18:06 +0100
+From: Christoph Hellwig <hch@lst.de>
+To: Andrey Albershteyn <aalbersh@kernel.org>
+Cc: Christoph Hellwig <hch@lst.de>, sashiko-reviews@lists.linux.dev,
+	linux-ext4 <linux-ext4@vger.kernel.org>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Carlos Maiolino <cem@kernel.org>,
+	fsverity <fsverity@lists.linux.dev>,
+	Christian Brauner <brauner@kernel.org>, david@fromorbit.com,
+	dsterba@suse.cz, tytso@mit.edu
 Subject: Re: [PATCH v22 12/26] xfs: introduce fsverity on-disk changes
-Message-ID: <ax_HDrws2kG5qDfv@aalbersh-thinkpadx1carbongen13.rmtcz.csb>
-References: <20261211233232.76047-1-aalbersh@kernel.org>
- <20261211233232.76047-13-aalbersh@kernel.org>
- <sashiko-outbox-264764@kernel.org>
- <20261214074759.GE8589@lst.de>
+Message-ID: <20261214141806.GA32380@lst.de>
+References: <20261211233232.76047-1-aalbersh@kernel.org> <20261211233232.76047-13-aalbersh@kernel.org> <sashiko-outbox-264764@kernel.org> <20261214074759.GE8589@lst.de> <ax_HDrws2kG5qDfv@aalbersh-thinkpadx1carbongen13.rmtcz.csb>
 X-Mailing-List: fsverity@lists.linux.dev
 List-Id: <fsverity.lists.linux.dev>
 List-Post: <mailto:fsverity@lists.linux.dev>
@@ -63,45 +54,25 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261214074759.GE8589@lst.de>
+In-Reply-To: <ax_HDrws2kG5qDfv@aalbersh-thinkpadx1carbongen13.rmtcz.csb>
+User-Agent: Mutt/1.5.17 (2007-11-01)
 
-On 2026-12-14 08:47:59, Christoph Hellwig wrote:
-> On Sat, Dec 12, 2026 at 12:14:51AM +0000, sashiko-bot@kernel.org wrote:
-> > > + * fs-verity stores the Merkle tree and descriptor in the data fork past EOF,
-> > > + * so reserve half of the signed 64-bit file offset space for them.
-> > > + */
-> > > +#define XFS_FSVERITY_MAX_DI_SIZE	(LLONG_MAX >> 1)
-> > 
-> > [Severity: Low]
-> > Should XFS_FSVERITY_LARGEST_FILE_FSB() be defined in xfs_format.h when it
-> > depends on MAX_LFS_FILESIZE?
-> > 
-> > fs/xfs/libxfs/xfs_format.h is a shared libxfs on-disk format header synced
-> > with xfsprogs, and nothing else in libxfs uses MAX_LFS_FILESIZE.  Because
-> > MAX_LFS_FILESIZE is a Linux VFS macro dependent on word size and PAGE_SHIFT,
-> > it also diverges from XFS_FSVERITY_MAX_DI_SIZE on 32-bit architectures.
-> > 
-> > Moving XFS_FSVERITY_LARGEST_FILE_FSB() to a kernel-only header, or defining
-> > it in terms of on-disk constants such as XFS_FSVERITY_MAX_DI_SIZE, would
-> > avoid pulling a kernel VFS macro into libxfs.
+On Mon, Dec 14, 2026 at 12:25:53PM +0100, Andrey Albershteyn wrote:
+> hmm not sure I'm following, why do we want xfs-controlled constant?
 > 
-> Yes, I think we want a xfs-controller constant here, and have a
-> static_assert it fits into the VFS constraints.
+> The XFS_FSVERITY_LARGEST_FILE_FSB() is runtime check - how big of a
+> file we can open while having enough page cache space for merkle
+> tree to fit.
 > 
+> The XFS_FSVERITY_MAX_DI_SIZE is the largest file size XFS supports
+> on-disk for fsverity. We can have it on-disk, we know that it's not
+> corrupt, but we can not open it (due to first constant).
+> 
+> The first one is 64-bit/32-bit guard for page cache, what we can fit
+> in there. This one don't need to be in xfs_format.h, it can be
+> moved out from libxfs.
 
-hmm not sure I'm following, why do we want xfs-controlled constant?
+Oh, ok.  I thought it was the on-disk limit.  If it is just an in-memory
+limit, the sashiko suggestion to move it out of xfs_format.h makes
+perfect sense.
 
-The XFS_FSVERITY_LARGEST_FILE_FSB() is runtime check - how big of a
-file we can open while having enough page cache space for merkle
-tree to fit.
-
-The XFS_FSVERITY_MAX_DI_SIZE is the largest file size XFS supports
-on-disk for fsverity. We can have it on-disk, we know that it's not
-corrupt, but we can not open it (due to first constant).
-
-The first one is 64-bit/32-bit guard for page cache, what we can fit
-in there. This one don't need to be in xfs_format.h, it can be
-moved out from libxfs.
-
--- 
-- Andrey
