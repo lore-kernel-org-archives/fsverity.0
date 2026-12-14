@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797234301;
-	b=tbgY0WDfWtwyOhDPinGfxWMVI0d5ku1iyEp3u+RDhfwgUtYbCm0qOebYUZhV1YZ0h+P4
-	 h001Kk/Y5/Y7mrijDo6Ow5xrO4mgSyl7YjX5f13kxr0NE/AHX1Nt4lsUKZhVqKnNm07KC
-	 j3t5ZRMswl/RbcxmP2JaxPpg2+zW5g5C36jq6QNlKNPlrGKZzwl/Gd5YeOeWX8/OxobQl
-	 rxonGOG0vjubmhVw4ZEAAzjLJWVyijgmT43U+AgvvZWReDwVmFXWUso8ZeHoeDvS3cknS
-	 EJIIwhZQoIaUvKqVkk7io3WLIU7BDgDBRiURTfTp/XDguMWcs6lCpXTc/SSefJbpVwQ==
+	t=1797234372;
+	b=CfdF5tsbfiLQbzA/qO5Nl+6W3ZXxPB5JO+CUdEtcyBBM40CeRXazIeYgDWG7304C/DnQ
+	 bnjkOsiPjS670R0OQTQhkN9MadHakm6hdRBsoBjwXPbH4c2QwLu49BsdlLYVnrahOAjh4
+	 jYUi8l8Uc8Jo0bWRrCU5hVlm0k+8po7HzkVYZzJBbJnnRjvHseErR2eY0Yxx/ugI4RPvS
+	 OQ6a9qvIMk8LtDlLEU5vzgbLlVYEgZDY6eWsc/O0J8TuH/LbKA4OQc0TORiCbqpEgDL6N
+	 U5MsPqduJvm4UdzG69WHAZ3JIkqxzbrqXOagrwYG+1RLFGpDfFHu/s43M7oqA7aipwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797234301;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797234372;
 	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
 	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=lu82gg87BV+XYI3n3YL/2MXbRgCw04q2tMDboPrItfk=;
-	b=405jaoNkyD9YCvD2Ez0pZjG9lTAa0uOQobIZP5vfZHXLLONFjesMIcyBi0NOfMq/IO9n
-	 BmJZ56An3dzT9Jf1fher9zabJtekY9M/ShrHg6lwPk4Ouf141POP+nBMM8S18NXHSaSEQ
-	 opOHux5Omao7IbxPBnfroyR4+py8GYTGD/7MeBuQuuVFKlIGfWTPFP1wAqom5Zxyakhpv
-	 GZ/1kJlOV+SQbB2adbK+1jg8dpFtD7AEADpBaBlDT0Wdd6aMS67IGoT6ufefRNlBjppht
-	 GxnZV0GaSGdIs5TB44sQf5a56CMn/tJmCabOpnJWyu6PvJgDQhc73sCvohzdBmjNLTA==
+	bh=M7NmYC/Iylm9myghHwqILim55SAUt9QrM+UZYk0eJlw=;
+	b=LQnuw+Fua3Q62ls0+WvT9F4dfpfL8hVgYlHpxO3IT59YxribWDtGT7rO/SAf4xuCcEuA
+	 42kLUyT+mLofx6IY7nDoNqyseqZcmcLNp/Ur4JzD+Mjoch+IPMimJkKa9Lz6ww9PwPBTc
+	 CGSu0aI/qeZ9gca8XVUx4rGLjq7DXtfiBnr7uIkPQkfeeMMgN6xdaW7Zxmn4/nxHnQoS1
+	 OOstMIITQhBYHbSJ6Gd3idUW3F/RWFSe0eo2zxRkZ0I5xNgUIgn0tgSUCbTrQNOA8aAHo
+	 /Ox7wiqDAVKLekdA/V98EkKIdvTgUlO9nzud7YPnQ9zcFqXq5gCM6uw5ls0Wxujrr9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=lst.de;
 	spf=pass smtp.mailfrom=lst.de;
@@ -23,14 +23,14 @@ ARC-Authentication-Results: i=1; smtp.subspace.kernel.org;
 Received: from verein.lst.de (verein.lst.de [213.95.11.211])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 216AE606A327
-	for <fsverity@lists.linux.dev>; Mon, 14 Dec 2026 07:44:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 216AE606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58BAF606A31D
+	for <fsverity@lists.linux.dev>; Mon, 14 Dec 2026 07:46:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58BAF606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
 Received: by verein.lst.de (Postfix, from userid 2407)
-	id D78E568BEB; Mon, 14 Dec 2026 08:44:55 +0100 (CET)
-Date: Mon, 14 Dec 2026 08:44:55 +0100
+	id 06AE868BEB; Mon, 14 Dec 2026 08:46:08 +0100 (CET)
+Date: Mon, 14 Dec 2026 08:46:07 +0100
 From: Christoph Hellwig <hch@lst.de>
 To: Andrey Albershteyn <aalbersh@kernel.org>
 Cc: fsdevel <linux-fsdevel@vger.kernel.org>,
@@ -42,10 +42,10 @@ Cc: fsdevel <linux-fsdevel@vger.kernel.org>,
 	fsverity <fsverity@lists.linux.dev>,
 	linux-xfs <linux-xfs@vger.kernel.org>,
 	Christian Brauner <brauner@kernel.org>, david@fromorbit.com
-Subject: Re: [PATCH v22 04/26] fs,fsverity: add I_VERITY_BUILDING inode
- state flag
-Message-ID: <20261214074455.GA8589@lst.de>
-References: <20261211233232.76047-1-aalbersh@kernel.org> <20261211233232.76047-5-aalbersh@kernel.org>
+Subject: Re: [PATCH v22 09/26] iomap: zero uninitialized region marked
+ uptodate
+Message-ID: <20261214074607.GB8589@lst.de>
+References: <20261211233232.76047-1-aalbersh@kernel.org> <20261211233232.76047-10-aalbersh@kernel.org>
 X-Mailing-List: fsverity@lists.linux.dev
 List-Id: <fsverity.lists.linux.dev>
 List-Post: <mailto:fsverity@lists.linux.dev>
@@ -57,38 +57,10 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261211233232.76047-5-aalbersh@kernel.org>
+In-Reply-To: <20261211233232.76047-10-aalbersh@kernel.org>
 User-Agent: Mutt/1.5.17 (2007-11-01)
 
-On Sat, Dec 12, 2026 at 12:32:10AM +0100, Andrey Albershteyn wrote:
->  	trace_fsverity_enable(inode, &params);
->  
-> +	if (fsverity_is_building(inode)) {
-> +		err = -EBUSY;
-> +		goto out;
-> +	}
+Looks good:
 
-As pointed out by Sashiko the unlocked test is kinda racy.  But with
-the new locking from Eric, we probably don't really need it anyway.
-
->  	err = vops->begin_enable_verity(filp);
-> -	if (err)
-> +	if (!err) {
-> +		spin_lock(&inode->i_lock);
-> +		inode_state_set(inode, I_VERITY_BUILDING);
-> +		spin_unlock(&inode->i_lock);
-> +	} else {
->  		goto out_unlock;
-> +	}
-
-Not sure if I missed this last time, or it is new, but the structure
-here is a bit odd.  Please stick to the normal goto on error and not
-hide it in an else:
-
-	if (err)
-		goto out_unlock;
-
-	spin_lock(&inode->i_lock);
-	inode_state_set(inode, I_VERITY_BUILDING);
-	spin_unlock(&inode->i_lock);
+Reviewed-by: Christoph Hellwig <hch@lst.de>
 
