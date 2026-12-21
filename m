@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875258;
-	b=Kc512w3Isq9oUt59M12Dc12UVRiHQtYzvgj4EWMzqbZ+0NFUlsiMmy+sdydBTB7KXtNS
-	 zSMG08bvhSPtHJddwOGWBZy/YBFUsYniy56zwlolpElUUzZYBBMT13J3/2D3jVU/xUy9N
-	 6x1ZL0NZTKQj7gJ6tZvMPMt5q3kHnEvSkqgMN/qAy04nB0n64NAY+hnE1yeoq86/kkSzn
-	 wwYl7tXdUQc7bB5KYOsvYpaND5bgYndUmuaG+tXhUmT8CruC8gGqBkGD3Gvct4cz5dJ8H
-	 Z22cm4E9LGq1GcSZsQaCAsBx9gAgOOWcPg59TQM5OPINHWxw7ax4PofbPdgfwEvVsVA==
+	t=1797875261;
+	b=I85+ghKiiHEGa/kAk1l9VZYqoQ9az5r0fRAXvpMjq4DcToKP0CdbCAhnUwoQ/lWRftwq
+	 bw5ucRWBV8aemYT7lFBPgn9hZiqAy/yoWnRUX2rydC/TPcSafL8ZE5CtauR+Q9iqQhshv
+	 To6hlAIAMyTqAWWXNfe5Di9g791GfFBgZS8moVLWH31D+nU8+z82aTofDLoocYuFrS5At
+	 0VymRnGkTOnKhaOJNj2GDNItklRVIu3uU4DUp4kBiJtaDB3l+iGpHKPa9byXuXeoImwrs
+	 Qa0XjYEs21OADNs3z+yX2q9KvMzuh97gs0mxB+1bCNl50Dnv2tiJ6bbbpvU4l+KFf3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875258;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875261;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=ONdiC1RaN9zSMJFJOFvsVWS9J0wi2gmhl1Bk0DjXwbs=;
-	b=mbn99wJ1x8iwi0h3l1WoT0CHbSABicuni3jarUaq66CqsSwx7nUVfMD+S3cbC6DGS4S6
-	 WgvWfZKrI6gXkHwM0OG7z+9729JwSNqtzwa9jqt+wLNcrufKYCySFUZTHjxo1RwHq8Vdz
-	 Tb/CtBnJP6t+l3fpDlE2j0QD4Fj/lFbBKRjAcewzjt+/54mDWVS3rjHto4b2IdpzD+qKL
-	 zIEqx8LbQolWOIiUjEmRKvM7Gj18/zfe9cop+8UIlSMze06HIuRDUy06wrqO8h7liVlS2
-	 wTVEhJEy+pqWTaJiHkP3O0EpOkBTGHWQLkb4nKG0tXJoTzwBNVcQd0HoP92riCKc+LQ==
+	bh=n/HgKcCo7doXaZ4IqMZ11B7tkBpjm98GqAqTqet2XJk=;
+	b=YE4P/by7lOSiuBS12BFO8QBOHkmV4vONfE9d20EVu1z/NHwx61Diez3gd/Pd1XcayAb7
+	 1UyihOSL+PEGtzGzzM4I1t6Yv5ckvhitm2uTk4wwwt2BbsgzIjwxB9jUDhPugfXvF6jq/
+	 yTUqNO9YKdxrZMZXxy/r+d6sNck6VwIhFzZeYQmf9QsDQJ3+sLY7Wbd6Lrt9YTNBTM5Gi
+	 vYXuKEpiuh0rt+v7Ljto29FSa6ji/iafvz3tgBM8SRfCtLCtYbHOZBiOip2f0qXDfIug9
+	 B8s7li+s95iRzE4mq6ORR46JBqy+OftExih3bAvRq5/Dl2u1PYNImHbQOSMJv481WWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bhpdcgtq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f2KyC1O9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 548C2606AB31;
-	Mon, 21 Dec 2026 17:47:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D66A96195CD6;
+	Mon, 21 Dec 2026 17:47:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bhpdcgtq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61FAC1F000D9;
-	Mon, 21 Dec 2026 17:47:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f2KyC1O9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A50451F000DA;
+	Mon, 21 Dec 2026 17:47:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875258;
-	bh=ONdiC1RaN9zSMJFJOFvsVWS9J0wi2gmhl1Bk0DjXwbs=;
+	s=k20260515; t=1797875261;
+	bh=n/HgKcCo7doXaZ4IqMZ11B7tkBpjm98GqAqTqet2XJk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BhpdcgtqJvreIWeKQSezjftqPdykaG/c6zH6Ok0WtEGngoLEZ6/RuDVbaNbVjV9p4
-	 zYdW6pWiyWfknf2x/VAblytzq/Vs3247rlGeJearmX0h5K2Si6tgsPc9K40LAmezLs
-	 66e75lBJ6RCUxx4D2zw4vrLv7XWnxZxnmuawZGAbCRBPyrC1BsoWIdDMD0qUIKtNeC
-	 VP3ldJ1HDxf+A3q51R5wUkTO+9mo7Y6YA/vY58qA+FYsbylvE1fB3bG74+4ITu4L29
-	 u00ht7SjuZMbID9+5imutjythsg6ZegrYPcrmKjqDFj09mbOxIXJ8TKQG6tGd/FykA
-	 5agS3CuPqMzgA==
+	b=f2KyC1O9X94sIV3IsXYBAEoXbV2DwsZJ7AzdaMTW2kcFZzWq5zdjAmXIi9kNFcSlm
+	 KkbB4u3PSPhdYTBgtHLUGOVDbdQTI7I90XjG1wVOjcKFi1XTeHzOww4YR4YQeXDi7P
+	 NM87WG0giyF3YQLqQBwdiLaW5slUKnjnujMFIB9zfyibeJEUzRmW8xNnQkwyCr7u3u
+	 MXR+Lz5Od/EnSPFt1F7NTrig1ORlfQvVeildBikxEV2iaz8PCzGs0PgRxaFhNbkoy+
+	 YX+UvtBR0dHQc6S+KtcIzL/6KDCz+djVSSzw837E+pABgWkqBedk19VPYDhCvTk8+c
+	 wDfQ68Hiw4KDQ==
 From: Andrey Albershteyn <aalbersh@kernel.org>
 To: "fsdevel" <linux-fsdevel@vger.kernel.org>,
 	"linux-ext4" <linux-ext4@vger.kernel.org>,
@@ -53,9 +53,9 @@ Cc: "Christian Brauner" <brauner@kernel.org>,
 	Andrey Albershteyn <aalbersh@kernel.org>,
 	david@fromorbit.com,
 	"Darrick J. Wong" <djwong@kernel.org>
-Subject: [PATCH v23 14/27] xfs: disable direct read path for fs-verity files
-Date: Mon, 21 Dec 2026 18:46:32 +0100
-Message-ID: <20261221174645.47242-15-aalbersh@kernel.org>
+Subject: [PATCH v23 15/27] xfs: don't report dio_mem_align and dio_offset_align for fsverity files
+Date: Mon, 21 Dec 2026 18:46:33 +0100
+Message-ID: <20261221174645.47242-16-aalbersh@kernel.org>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261221174645.47242-1-aalbersh@kernel.org>
 References: <20261221174645.47242-1-aalbersh@kernel.org>
@@ -70,121 +70,54 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The direct path is not supported on verity files. Attempts to use direct
-I/O path on such files should fall back to buffered I/O path.
+Sashiko.dev reported that while fsverity files falls back to the
+buffered IO for Direct I/O, they should not report non-zero values in
+dio_mem_align and dio_offset_align, meaning it's not supported.
 
-Add a fall back to buffered I/O at two place, in a common fast path and
-latter when lock is acquired. The second check prevents TOCTOU issue
-with reading fsverity_active() status and resetting IOCB_DIRECT flag.
+The STATX_DIOALIGN | STATX_DIO_READ_ALIGN flags are used to explicitly
+report if DIO is supported or not. They can not indicate that fallback
+to the buffered IO is used in this case. The zero alignment values also
+mean that DIO is not supported on this file, see statx(2).
 
-If one thread saw fsverity_active() to be false, and then second thread
-acquired XFS_IOLOCK_EXCL and enabled fsverity. The first thread will go
-through the DIO path.
-
-Signed-off-by: Darrick J. Wong <djwong@kernel.org>
 Signed-off-by: Andrey Albershteyn <aalbersh@kernel.org>
+Acked-by: Eric Biggers <ebiggers@kernel.org>
+Reviewed-by: "Darrick J. Wong" <djwong@kernel.org>
 Reviewed-by: Christoph Hellwig <hch@lst.de>
 ---
- fs/xfs/xfs_file.c | 58 +++++++++++++++++++++++++++++++----------------
- 1 file changed, 39 insertions(+), 19 deletions(-)
+ fs/xfs/xfs_iops.c | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/fs/xfs/xfs_file.c b/fs/xfs/xfs_file.c
-index f7e474161c22..4c01316118a8 100644
---- a/fs/xfs/xfs_file.c
-+++ b/fs/xfs/xfs_file.c
-@@ -38,6 +38,7 @@
- #include <linux/mount.h>
- #include <linux/filelock.h>
- #include <linux/bio-integrity.h>
+diff --git a/fs/xfs/xfs_iops.c b/fs/xfs/xfs_iops.c
+index 362afa4c33d9..3d3ed311a16f 100644
+--- a/fs/xfs/xfs_iops.c
++++ b/fs/xfs/xfs_iops.c
+@@ -35,6 +35,7 @@
+ #include <linux/security.h>
+ #include <linux/iversion.h>
+ #include <linux/fiemap.h>
 +#include <linux/fsverity.h>
  
- static const struct vm_operations_struct xfs_file_vm_ops;
+ /*
+  * Directories have different lock order w.r.t. mmap_lock compared to regular
+@@ -579,6 +580,18 @@ xfs_report_dioalign(
+ 	struct block_device	*bdev = target->bt_bdev;
  
-@@ -189,6 +190,25 @@ static const struct iomap_dio_ops xfs_dio_read_bounce_ops = {
- 	.bio_set	= &iomap_ioend_bioset,
- };
- 
-+STATIC ssize_t
-+xfs_file_buffered_read(
-+	struct kiocb		*iocb,
-+	struct iov_iter		*to)
-+{
-+	struct xfs_inode	*ip = XFS_I(file_inode(iocb->ki_filp));
-+	ssize_t			ret;
-+
-+	trace_xfs_file_buffered_read(iocb, to);
-+
-+	ret = xfs_ilock_iocb(iocb, XFS_IOLOCK_SHARED);
-+	if (ret)
-+		return ret;
-+	ret = generic_file_read_iter(iocb, to);
-+	xfs_iunlock(ip, XFS_IOLOCK_SHARED);
-+
-+	return ret;
-+}
-+
- STATIC ssize_t
- xfs_file_dio_read(
- 	struct kiocb		*iocb,
-@@ -207,6 +227,17 @@ xfs_file_dio_read(
- 	ret = xfs_ilock_iocb(iocb, XFS_IOLOCK_SHARED);
- 	if (ret)
- 		return ret;
+ 	stat->result_mask |= STATX_DIOALIGN | STATX_DIO_READ_ALIGN;
 +
 +	/*
-+	 * Re-check verity status after acquiring lock. This prevents TOCTOU in
-+	 * xfs_file_read_iter() while falling back from DIO to buffered I/O as
-+	 * now we are holding a lock
++	 * The STATX_DIOALIGN | STATX_DIO_READ_ALIGN flags are used to
++	 * explicitly report if DIO is supported or not. They can not indicate
++	 * that fallback to the buffered IO is used for fsverity.
++	 *
++	 * Return zero alignment values which also mean that DIO is not
++	 * supported on this file, see statx(2).
 +	 */
-+	if (fsverity_active(VFS_I(ip))) {
-+		xfs_iunlock(ip, XFS_IOLOCK_SHARED);
-+		iocb->ki_flags &= ~IOCB_DIRECT;
-+		return xfs_file_buffered_read(iocb, to);
-+	}
- 	if (mapping_stable_writes(iocb->ki_filp->f_mapping)) {
- 		ret = iomap_dio_rw(iocb, to, xfs_read_iomap_next,
- 				&xfs_dio_read_bounce_ops, 0, NULL, 0);
-@@ -244,25 +275,6 @@ xfs_file_dax_read(
- 	return ret;
- }
- 
--STATIC ssize_t
--xfs_file_buffered_read(
--	struct kiocb		*iocb,
--	struct iov_iter		*to)
--{
--	struct xfs_inode	*ip = XFS_I(file_inode(iocb->ki_filp));
--	ssize_t			ret;
--
--	trace_xfs_file_buffered_read(iocb, to);
--
--	ret = xfs_ilock_iocb(iocb, XFS_IOLOCK_SHARED);
--	if (ret)
--		return ret;
--	ret = generic_file_read_iter(iocb, to);
--	xfs_iunlock(ip, XFS_IOLOCK_SHARED);
--
--	return ret;
--}
--
- STATIC ssize_t
- xfs_file_read_iter(
- 	struct kiocb		*iocb,
-@@ -277,6 +289,14 @@ xfs_file_read_iter(
- 	if (xfs_is_shutdown(mp))
- 		return -EIO;
- 
-+	/*
-+	 * In case fs-verity is enabled, we also fallback to the buffered read
-+	 * from the direct read path. Therefore, IOCB_DIRECT is set and need to
-+	 * be cleared (see generic_file_read_iter())
-+	 */
-+	if (fsverity_active(inode))
-+		iocb->ki_flags &= ~IOCB_DIRECT;
++	if (fsverity_active(VFS_I(ip)) || fsverity_is_building(VFS_I(ip)))
++		return;
 +
- 	if (IS_DAX(inode))
- 		ret = xfs_file_dax_read(iocb, to);
- 	else if (iocb->ki_flags & IOCB_DIRECT)
+ 	stat->dio_mem_align = bdev_dma_alignment(bdev) + 1;
+ 
+ 	/*
 -- 
 2.54.0
 
