@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797966244;
-	b=ep3u7y1nP24YLmDfRT+I2UdSof/GplXbztyjUplitG9bk5+r/BrKWtUB6CAYOv5nCtep
-	 HjKEe2ejJ0Z9jE+BvBX0XuLzuVUX6Hc2VpK9ZWsDMvP+4rAyYHn8ZFGRqPneE63PR1G8U
-	 ZvuPq60O8c04p4MoLzo2YCrhmHghAxpOv5haS6ruDtUd4QUCU1F0PE50/E7AugMUNPKVM
-	 Nd/fPCZ2AozavfvO10fWu/7g0RiFj1hHttdjej7qA2kOU247TIlx5QBUGLIwRBhVK8BsM
-	 BqKOYx+plMnhSOqVTkvRIj1W4Q+71z7ICHRfmjvPs3Oc486sZT5sHgsH6QS0oHjmiXg==
+	t=1797972132;
+	b=mzTNjL25T7lVqIEhSl9uI6rh2DPAhqz6TX01YPau5tvZ8j4HIU+03r8a7/f6vF9VuQM/
+	 ibMsyzHKZdayFKPr7/0KI4jpa1+ZXLfkRNSN7E1Lb9LUevCcKs9PlRR74HUUBWyrOMWEN
+	 WEhiJoriUZ3zLDtbSmvP/xQsMfwg93IPij6LRacezpqXeXgSVkOoIOYHFqQovBoYK5KGB
+	 VilOnUT7FvH9B7hKMR3q9czHM1KAanG9O4SI/Q00rUbdp87hEesxOr6YUMnj/4XzCPdUa
+	 xpdh4/nfYGAL7jdMUetcEl/omcHbkGNFPkzFrDuqhsn9hQQdv/wUZ/CjCB0Iw75/lFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797966244;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797972132;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=U8ZqngbK2I68kzFn+cBf2cJDw5+bi6iC2K+0TfDVBu8=;
-	b=TiNY+I5j2/vuJaZr6pAYJx+EKe5kTF6J3rguPduFMQz9QfOYxq24WSW1oNT0ee7J+Kyx
-	 cb412VZulbwuP4Lx1ZOUJndwsyJk0ExyAEOzyvlqXLvQ/uJK4LrIV9xd90UTKXexXRW2m
-	 Q4t9DuBHxaTKwY2GVhERp6EmLKNYZW7FYlUt/7Yiu3kmXvisrOg+sEJXkISHPox9QcHCd
-	 4RtqF83m9LsYjbKcu3z6yiwlopRC4o1nh/NLuHxRedh/7rayvDwpGrJzISlIK08TJ8NEV
-	 +m9xxOABZFYg7ZVNILHCsMuAkmBRUqPImGvKbKhc547xsDxEMNmBuUvUWOxKEhmrB6g==
+	bh=gfI7oO0jy65mMhgjQIWXBcJTzYU491O/RWXFHV2lGtg=;
+	b=x3o56Pewpy5/1UpD/V7dzvJUtox9sQq4vTdQu6m3QSpa4jkawv6FnY6M0jO5AQthk1EQ
+	 LEc04Ms+Qwn7sZXwaAobU0OZ1RQsytiwebkYSCLyu83MEYbFbM4RecVvwzPZve8fy2l3j
+	 bTVFBtX8F4eGy6K3LKV0sCTky1fqRfqsm2hhgm02ZqTKatHA3YSsuaat2fubrUIe4UBFf
+	 H/MsqxTvX375DyEgqNmKIJ7tGjpf8n6fnsQVSnzVHvzns1Un49MxmQAazwRxkuwQBRlBL
+	 4fUT3U2SD0C9H0zWaNarswtOPm9wKlZhNKsiS2nAW+EdXzCTNeHYLaysQDEQKx107uQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HFZOIcAl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KE1pFJ89;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B34A7606A338;
-	Tue, 22 Dec 2026 19:04:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFBE3606A684;
+	Tue, 22 Dec 2026 20:42:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HFZOIcAl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E0E61F000DA;
-	Tue, 22 Dec 2026 19:04:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KE1pFJ89
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4774D1F000D9;
+	Tue, 22 Dec 2026 20:42:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797966244;
-	bh=U8ZqngbK2I68kzFn+cBf2cJDw5+bi6iC2K+0TfDVBu8=;
+	s=k20260515; t=1797972132;
+	bh=gfI7oO0jy65mMhgjQIWXBcJTzYU491O/RWXFHV2lGtg=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=HFZOIcAlPTZ9FHOoRZgtyAxWhYKRWsOppinWgpRqeXq/qsSzs+7wzY6F3Pkgwr8sm
-	 vGbhQEZC5bDU5YtRfbmbD6qgdnYQri7T2Fx8bhzlD6OpOD5ynFQ4vqMcbINbOvEGN7
-	 xmv+YTjHSy+Ls+kwFfTPfaYFHplHiDJstIANpkIDwLn1fRD5dDuP+mCtNg/r76RfEs
-	 YsKuYVOaCjjr2COcrijr/VnLQWrZYUMqPTDLIifqOFqAKfSey+S52nl7s9itjnv20b
-	 LSUVlF32t5tWyRNQJfXwhmDB983wOojLrgdfynniW2tT2Nxyut5TeX1YF/7eLwNDDk
-	 56DZYdkbE5S2g==
-Date: Tue, 22 Dec 2026 19:04:02 +0000
+	b=KE1pFJ89XsoqbIQOPQ+J9FqvYt7wPZBpd6VTyyeFhr70HN1r/24QOmpwZt7V/ALvs
+	 E4rFWHBQ23f8bMoDRUS3jrN04HK9KRbx1z2Cy6zbFcRd5/e6PuReo0zhV17DOgfhKC
+	 IPW0U+y8e/z9sH87ZAabzVut5sZFhma0dyznM06mVniIAQe+jlwkqZijeFWPyWjMAC
+	 1xlH3xwzNwxdTR3NujTzo+00LBZT0+G7vgddcKqsDVnGAfPUE90jQHukLbQo27Ez0U
+	 VkaN9eUk0jHMdDesDC9NugBqwuX7865MlugtqmVmMTtdRu3U1/RM3zcBgsD+6KHVEp
+	 b7PTysF1+bTbA==
+Date: Tue, 22 Dec 2026 20:42:10 +0000
 From: Eric Biggers <ebiggers@kernel.org>
-To: Andrey Albershteyn <aalbersh@kernel.org>
-Cc: Christoph Hellwig <hch@lst.de>, Christian Brauner <brauner@kernel.org>,
-	fsdevel <linux-fsdevel@vger.kernel.org>, boris@bur.io,
-	dsterba@suse.com, fsverity <fsverity@lists.linux.dev>, clm@fb.com
-Subject: Re: [PATCH] fs: strip FS_VERITY_FL from FS_IOC_SETFLAGS
-Message-ID: <20261222190402.GF817903@google.com>
-References: <20261222094943.463506-2-aalbersh@kernel.org>
+To: shaos <shawnq1@163.com>
+Cc: linux-fsdevel@vger.kernel.org, Alexander Viro <viro@zeniv.linux.org.uk>,
+	Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>,
+	fsverity@lists.linux.dev, linux-ext4@vger.kernel.org,
+	Theodore Ts'o <tytso@mit.edu>, stable@vger.kernel.org
+Subject: Re: [PATCH v2 1/2] fs: verify holes in block_read_full_folio
+Message-ID: <20261222204210.GA1103432@google.com>
+References: <20261222111501.216609-1-shawnq1@163.com>
+ <20261222111501.216609-2-shawnq1@163.com>
 X-Mailing-List: fsverity@lists.linux.dev
 List-Id: <fsverity.lists.linux.dev>
 List-Post: <mailto:fsverity@lists.linux.dev>
@@ -59,34 +61,60 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261222094943.463506-2-aalbersh@kernel.org>
+In-Reply-To: <20261222111501.216609-2-shawnq1@163.com>
 
-On Tue, Dec 22, 2026 at 10:49:42AM +0100, Andrey Albershteyn wrote:
-> The common use of FS_IOC_GETFLAGS/SETFLAGS is get-modify-set loop.
-> Filesystems could return verity status with GETFLAGS, attempting to then
-> pass FS_VERITY_FL to SETFLAGS is not allowed.
-> 
-> The ext4 and f2fs already treat FS_VERITY_FL in the set path as no-op,
-> however, BTRFS returns -EOPNOTSUPP. So, the modification of other flags
-> doesn't work on BTRFS for fsverity inodes.
-> 
-> Make FS_VERITY_FL be silently ignored if it's attempted to be set on a
-> file that didn't have it before. This fixes get-modify-set loop for
-> BTRFS and anyone else, the ext4 and f2fs masking becomes no-op. The
-> file_get/setattr() path is fine here as this flag is cleared right
-> before fileattr_set_prepare(). The future fsverity support in XFS would
-> also need it.
+On Tue, Dec 22, 2026 at 11:15:01AM +0000, shaos wrote:
+> +	if (verify_holes) {
+> +		struct buffer_head *last_hole = NULL;
+> +		unsigned int nr_buffers = folio_size(folio) / blocksize;
+> +		unsigned int i;
+> +
+> +		/*
+> +		 * Hole buffers are marked async above so that mapped buffer I/O
+> +		 * cannot complete and unlock the folio before hole verification.
+> +		 */
+> +		for (i = 0, bh = head; i < nr_buffers;) {
+> +			struct buffer_head *first;
+> +			unsigned int nr_holes = 0, j;
+> +			size_t len = 0;
+> +			bool valid;
+> +
+> +			if (!buffer_async_read(bh) || buffer_mapped(bh)) {
+> +				bh = bh->b_this_page;
+> +				i++;
+> +				continue;
+> +			}
+> +
+> +			first = bh;
+> +			do {
+> +				len += bh->b_size;
+> +				nr_holes++;
+> +				i++;
+> +				bh = bh->b_this_page;
+> +			} while (i < nr_buffers && buffer_async_read(bh) &&
+> +				 !buffer_mapped(bh));
+> +
+> +			valid = fsverity_verify_blocks(vi, folio, len,
+> +						       bh_offset(first));
+> +			for (j = 0; j < nr_holes; j++) {
+> +				last_hole = first;
+> +				if (valid)
+> +					set_buffer_uptodate(first);
+> +				first = first->b_this_page;
+> +			}
+> +		}
+> +
+> +		/* Complete holes only after every run has been verified. */
+> +		for (i = 0, bh = head; i < nr_buffers; i++, bh = bh->b_this_page) {
+> +			if (bh != last_hole && buffer_async_read(bh) &&
+> +			    !buffer_mapped(bh))
+> +				end_buffer_async_read(bh, buffer_uptodate(bh));
+> +		}
+> +		end_buffer_async_read(last_hole, buffer_uptodate(last_hole));
+> +	} else if (!prev) {
+>  		folio_end_read(folio, !page_error);
+> +	}
 
-It would be worth tweaking the third paragraph to make it clear that
-FS_VERITY_FL is now ignored in all cases, regardless of whether the file
-has it or not and regardless of whether the filesystem supports fsverity
-at all.
-
-It does seem it's ambiguous whether that is actually the desired
-behavior for FS_IOC_SETFLAGS or not (vs. ignoring only when it's already
-set).  But I am fine with doing it this way if you think it's the
-desired behavior.
-
-Acked-by: Eric Biggers <ebiggers@kernel.org>
+v1 was a lot simpler.  Why did it change?
 
 - Eric
