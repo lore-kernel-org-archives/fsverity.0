@@ -1,58 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797939006;
-	b=MAxiOVaLRhWk9u69JKVhFZ3nFhdyUXJBmYZh1lySdili83F9uMAh+h8rAaTPIEI3Z8e4
-	 EmQDToMJbR9eDrCA3kaO03cytEVurSCesKRM4UFh1631wPbwvROZj91j43KR/jndEWSm1
-	 1rZY8NUSOtnYw17ZG9uwXKg+4XlxbT7X5WihUgqqzs98PC7j5kAtzuTXTigw13IRwOFZ4
-	 2+Qf/TkRqfi7gMgpAR0zu3tKQHEZIt8AUoDs948NWWITMyKq1xgOlr5K1xiCa0VPGoKaB
-	 OKrKIzz+ozbFLbmO1raXwdKsijYdWRDm5Oru2M+d0c3GgMbIK3irsONUWvHgXiNpizw==
+	t=1797951850;
+	b=LuHC9AXVBK1fYKM4TavyeLSBCle2L+Q3cf5rb2mXJN12fxs+piVjT9dQ1Tjf/aTjo5CB
+	 ezrZiWhcoL2bd0MUHXNHd6NZMPV46H5kiu40VQWhjRFlxO43p++jKmocOOW9gjSWF7ew+
+	 ER6ekaNwt1AIAcE996qVnWSgD1Rtn2YMUfNW7WDKWUh3k+nGynPIF/YxhKmI2XwN65AzZ
+	 qeOQdWpyfSVEOAokTB3e2/2deB9l9yWDdx8RYfoKC0no7VU3O8HtPd0Uz3n4Zbsxzz79m
+	 k3OX8ZZu/3yR1CYLMGCp1W05r/2ssWtPSgAnhBJCE61MQ2qgSTJ6RBinG6THk8RyhYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797939006;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=QGMbMmyLDutOpEWUWsOM8yrAUVEE64gMN8R8Q3H6tJs=;
-	b=Z6LkUG1SpTQPMAdsZ3qVcExp2NHq67+9JCUni1P4d7CEinoXezwIZCofNc33J4Lr8lV0
-	 0UxgZHWGAE/iWPrcOt+IHvnp9f+a4/JblH8SjhRaprYZlT1g5UsABLUT5kNMiwUQJsrhM
-	 o4151du43Hi+g6qLXEBcDfPGSwR07QjwPXePLHrOjUYelngm2GFfJaS/XekQaNR6/XG3E
-	 Zc8OpM1cu5Pnp1MPCeQbKDtbnzLHj2lfynNpsRzOT9mfo/RkddFCI85z+dSQaANDUcTeP
-	 Ool62sRrHJBTVope5hIeALwVaW5i5H+ZplmjwPO2LBUB8mYrHMwRsh2eKxbx0XSKHTA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797951850;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-SRS-Rewrite;
+	bh=5RGtoiUmgNdqRo1eN2VLpFfsyEbKsLmRCgCRiK9uif8=;
+	b=USEu/xGLI3BpvKfM4+MD5zpyWwLe5mthBB+aD9N4uK659VVprpP2pADRZVc8fSGr1tTr
+	 UZQSNRTEUD2onEs7YaL9Qz5zcduwlBvhmJ2OdTlIaIpFwFNsqbSD+DaaA2zA4VnpObpHA
+	 mNzxKOmEx/mqQNA0/kAMDPrhBimoTZHM+wgjY3bDfIY1rfdC2gCDNmt3HfM90stlB/BqM
+	 8y2ppsJA2AtsnSb0xksmaRriD3ejxzda1HN6XjvMwvbsTEHF/sIHb9UAaKnOysI89wOM4
+	 6g3tFb/3a3cF/P8P5HvkuIo406tKjSe3iTI4QYvEf+dVS4bnzJhM4PxcNGdaEf2OKqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gP1TOhcs;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b="C0b/uv+A";
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECEA0606A336;
-	Tue, 22 Dec 2026 11:30:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED85D606A333;
+	Tue, 22 Dec 2026 15:04:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED85D606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gP1TOhcs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CA321F000DA;
-	Tue, 22 Dec 2026 11:30:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797939005;
-	bh=QGMbMmyLDutOpEWUWsOM8yrAUVEE64gMN8R8Q3H6tJs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gP1TOhcsCfUqEEFjRkjzkvRKieeaYJATZ13j0dbavr/NjenMVRrkUO84C7ZlAznCI
-	 7VrK1ZkBJMPFRrVSeaJbrbLwZ6PHHIFjTRns/qu4CKw4Y2xugyV/GQVZe6PpjIDqna
-	 rrZm4ybhaaTJGjP1j07OL4br/lM0pHymlZyioaDi85Cnh2yuRGdZaXbK5WyUfUktfb
-	 AyBlggv2Ly3mwEhRJLKB3kxyfG408hg2ZiuLSqGJJIpIXTTMeWYMQbHbExaKnCEBNn
-	 XPFFuYRSh2M29vtB1DArX9SZkaBB2IU6TAUgFy30lYRpadJzwsyZdm3jC4V4xlf7nh
-	 /hXhk4bAubgig==
-Message-ID: <sashiko-outbox-284198@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/2] fs: verify holes in block_read_full_folio
-Reply-To: sashiko-reviews@lists.linux.dev
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=C0b/uv+A
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
+	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=5RGtoiUmgNdqRo1eN2VLpFfsyEbKsLmRCgCRiK9uif8=; b=C0b/uv+AvClZzeWPMWEH0j9O3a
+	FMwUjaVGDKdJAQ1E52U2BmBQIBeoTevvEWB+vGmYuL2xJpTi3ozkjjVNd+k9CnDAclTyqAa246iv8
+	2GRr08LWx6WRUygCb65wuCTQHbAzscm4d3EHdoH3O14GG3UQOmDYNWb6JP+wBT+GDxBGspOABWHr7
+	IXUv9wVUe0hBhjbWXUDfgu5pK1B6uycFYKTM0W67AyZdKVNECb0dBhX7hKaEOQVZApzDEencXldca
+	YAdlqvh38IGtSRMPTAjKEAyrkEFjQ1lJOJz/99mKpbNqW8mvhgmTNEVUoJkwWSvjNqBgA/j1XVJje
+	keg8X7aA==;
+Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xg1PN-0000000Au5u-1xHr;
+	Tue, 22 Dec 2026 15:04:09 +0000
+Date: Tue, 22 Dec 2026 07:04:09 -0800
+From: Christoph Hellwig <hch@infradead.org>
 To: shaos <shawnq1@163.com>
-Cc: "Alexander Viro" <viro@zeniv.linux.org.uk>, "Christian Brauner" <brauner@kernel.org>, "Jan
- Kara" <jack@suse.cz>, "Eric Biggers" <ebiggers@kernel.org>, fsverity@lists.linux.dev, linux-ext4@vger.kernel.org,
- =?utf-8?b?VGhlb2RvcmUgVHMnbw==?= <tytso@mit.edu>
-In-Reply-To: <20261222111501.216609-2-shawnq1@163.com>
-References: <20261222111501.216609-1-shawnq1@163.com>
- <20261222111501.216609-2-shawnq1@163.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Cc: fstests@vger.kernel.org, Eric Biggers <ebiggers@kernel.org>,
+	linux-ext4@vger.kernel.org, fsverity@lists.linux.dev
+Subject: Re: [PATCH] generic/574: test mixed sparse-hole fs-verity reads
+Message-ID: <ayqRaeYO5XWm5URT@infradead.org>
+References: <20261222111536.216666-1-shawnq1@163.com>
 X-Mailing-List: fsverity@lists.linux.dev
 List-Id: <fsverity.lists.linux.dev>
 List-Post: <mailto:fsverity@lists.linux.dev>
@@ -62,103 +63,18 @@ List-Unsubscribe: <mailto:fsverity+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:fsverity+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 11:30:05 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261222111536.216666-1-shawnq1@163.com>
+X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] fs: per-hole spinlock fan-out in block_read_full_folio() on
-  large folios
-- [Low] fs: end_buffer_async_read() on unmapped holes logs bogus buffer
-  I/O errors
---
+On Tue, Dec 22, 2026 at 11:15:36AM +0000, shaos wrote:
+> +# Exercise ext4's multi-block folio read paths on 4K-page systems.
+> +if [[ $FSTYP == ext4 ]] && (( $(_get_page_size) > 1024 )); then
+> +	MKFS_OPTIONS="$MKFS_OPTIONS -b 1024"
+> +fi
 
-commit d8a460dd5eef1f6601d977e14ca96801a6273f13
-Author: Shawn Shao <shawnq1@163.com>
+No, these kinds of hacks to not belong into common tests.  We want
+to test the same thing also for other file systems, and passing
+MKFS_OPTIONS that force 1k blocks should already test this.
 
-fs: verify holes in block_read_full_folio
-
-This commit verifies zero-filled hole buffers against fs-verity in
-block_read_full_folio() before completing the folio read.
-
-> diff --git a/fs/buffer.c b/fs/buffer.c
-> index f951559e7d32c..faeb407ea83b8 100644
-> --- a/fs/buffer.c
-> +++ b/fs/buffer.c
-
-[ ... ]
-
-> @@ -2325,8 +2330,14 @@ int block_read_full_folio(struct folio *folio, get=
-_block_t *get_block)
->  			if (!buffer_mapped(bh)) {
->  				folio_zero_range(folio, bh_offset(bh),
->  						blocksize);
-> -				if (!err)
-> +				if (!err && vi) {
-> +					/* Keep the folio locked until this hole is verified. */
-> +					lock_buffer(bh);
-> +					set_buffer_async_read(bh);
-> +					verify_holes =3D true;
-> +				} else if (!err) {
->  					set_buffer_uptodate(bh);
-> +				}
->  				continue;
->  			}
-
-[Severity: Medium]
-Does locking and marking every hole buffer as async read cause excessive
-spinlock contention on large folios?
-
-On ext4, EXT4_MAX_PAGECACHE_ORDER() allows up to 2048 blocks per folio on
-regular fs-verity files, and ext4_mpage_readpages() falls back to
-block_read_full_folio() when a hole is followed by a mapped block.
-
-Each hole buffer is then completed individually via
-end_buffer_async_read(), taking first->b_uptodate_lock with IRQs disabled
-and scanning the buffer ring up to 2048 times per folio while contending
-with concurrent verify_bh() completions.
-
-Verifying hole runs before submitting prev (which already holds BH_Lock
-and BH_Async_Read), or pinning only a single sentinel hole buffer, would
-avoid per-hole locking and async completions.
-
-[ ... ]
-
-> +			valid =3D fsverity_verify_blocks(vi, folio, len,
-> +						       bh_offset(first));
-> +			for (j =3D 0; j < nr_holes; j++) {
-> +				last_hole =3D first;
-> +				if (valid)
-> +					set_buffer_uptodate(first);
-> +				first =3D first->b_this_page;
-> +			}
-> +		}
-> +
-> +		/* Complete holes only after every run has been verified. */
-> +		for (i =3D 0, bh =3D head; i < nr_buffers; i++, bh =3D bh->b_this_page=
-) {
-> +			if (bh !=3D last_hole && buffer_async_read(bh) &&
-> +			    !buffer_mapped(bh))
-> +				end_buffer_async_read(bh, buffer_uptodate(bh));
-> +		}
-> +		end_buffer_async_read(last_hole, buffer_uptodate(last_hole));
-
-[Severity: Low]
-Will passing unmapped hole buffers to end_buffer_async_read() log bogus
-block-device I/O errors when verification fails?
-
-When fsverity_verify_blocks() returns false, end_buffer_async_read() is
-called with uptodate =3D=3D 0 and unconditionally calls buffer_io_error().
-
-Unmapped buffers from folio_alloc_buffers() have b_bdev =3D=3D NULL,
-b_blocknr =3D=3D -1, and BH_Quiet clear.  This emits "Buffer I/O error on d=
-ev
-(null), logical block 18446744073709551615, async page read" even though
-no I/O was submitted and fsverity_err() already reported the failure.
-
-Verifying holes before submitting prev avoids passing unmapped buffers to
-end_buffer_async_read(); otherwise, setting BH_Quiet on unmapped hole
-buffers would suppress the spurious message.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222111501.2166=
-09-1-shawnq1@163.com?part=3D1
