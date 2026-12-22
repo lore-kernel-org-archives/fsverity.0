@@ -1,62 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797938128;
-	b=QC5iNLkwcGuSQ99aQ9Z0JpoZjjYNYmnEvy8REjY77JPnDM6OXjAW/d7PrjK5LqxAFh8h
-	 p+3Q6VU14fsFdTIfzIGp/cno278lfOJtk9YiVHEZ4ziDkNQUwJXweS9scRwiY0GMXQY0Y
-	 w4hvO3x5wuv5q3UiUqf3lCsGhsN8njJ7Ilqz91Th1RVn/Rl+aVULO5WEJyxERA1jDVAQO
-	 XXMyUKrdRaTmbwEYfsT3S/bGbHiYIR1TACtKh+SIx1IDRFlJ1LoLqqYyxhZXKzM1t9aTu
-	 g/iI1xyK1TGuimD/jNgoeSW99nrjRQ+erFHyjxqe14zEBP3wQCz7hrIhJjVdgxpPjdg==
+	t=1797938147;
+	b=y1Ro0leje8H2WwKkY6ZHNU/+ftq6Ct2i6qkbTP8zBvJlSCJqcI/TPWSTd9f5CCvBYNww
+	 MfemK2tdcgAtTH96t13g2K4mtC3A6xOSkAAi5voPoaqw0hcO18IP5LmeyXUtf8hGiXKdp
+	 X7DJE+fG8UrP+fgbnccIMpzIqjMCFIJBO33USglcVQgbC35WARk2JWcgVCnoqdQZJIWhX
+	 RuicOU/ixBMgcDqM5HpYgaxaLcU6Vx6vrRzneyicXu06dSxT48Wj2cg6LIlqPiagOaptE
+	 vgczYaYRWj+QnmeFmQXkvOJFjgjhvk8EdF1/LbVRvrIkvIdK5M9N0apDyHVTpSLBGBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797938128;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797938147;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=/XoMO39g0Yk2c0WUCmfrll0ECzD0+7yoaFwhocSPp48=;
-	b=UFmiAyMsFX8DXRtIOfP/kTSOozTXZTlM7kyibcEOSC5mXYl+vjRdvqtJbgfgGxh2/yGT
-	 j2bhWmXugJfa8qkmCKIIDFrRAYPgq0XI/0afM4RRbAZRRnLzR4lMD+mjtYTZt012ub3i6
-	 ShpDEHnSAzJdFiHz79/2SKS6XL9CbXsCDDvVW1GCuW75mO07m3T3lQNMBFusCyOJIlhNJ
-	 LRSeQuNoGFhXJSUatpE6Q04EfmWS5TPRMbRVc8QueHi2nhSinWkVy81jv+shXMiQAPdA9
-	 HaKGEV8/X4gG4y6s35cQyJIiJwg8ZiqmrRul2EdvIRNpx9+Xh09ejx8UGkz+pJyCV7A==
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=dpRBLYTqmDoe9trbb6Yyxo3cOThtKAsSe+9d+C7fqSQ=;
+	b=KOzmH9sE+hyFDCMKcm1ZemUm8/quOEBjq4OU3+nxoeBrrmn13vEJldDn2yzmfQdy5Vxj
+	 cmScJRXGDGCLipSP+EXRwxBfqEtrBaApS4xOMp8s81VEnqSxAiuY4nlZgJO5ZQ/GWJNiQ
+	 piXBYjATpcHTuqw+R7N3sXQW6gBssiQFBvbnPqhALV8Hxu9PpE0EajllIO101O2QGlOyS
+	 A6K+GVX6ml9/BpYOrqMhp5A7K2ossuXTi2ox/ZW8PBKZKaBKW3nG29a6mDRlc0q+OlU88
+	 p7Sqv4/eBPS/D0+F4PopzKv1P+yvKZt6kxYjOnCarpvz23QGQSJtnvfrUx2ViNIneRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gDYcz3Hl;
-	arc=none smtp.remote-ip=220.197.31.3
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=hKm0ZJGB;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39473606A334
-	for <fsverity@lists.linux.dev>; Tue, 22 Dec 2026 11:15:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39473606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76D64606A33C
+	for <fsverity@lists.linux.dev>; Tue, 22 Dec 2026 11:15:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76D64606A33C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gDYcz3Hl
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=hKm0ZJGB
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=/X
-	oMO39g0Yk2c0WUCmfrll0ECzD0+7yoaFwhocSPp48=; b=gDYcz3HlJA2ih5nv37
-	fkD59he38BM11ldDERTGOLFQyKijbNEf4ZlUyFnI9eIx0PwgGdaH2QZWEIW46nb0
-	PROLg8JBo6v8g8yxIG110gMlbnh06hKgw6XEy0PRjCZMfeHaiFGu+815mlkU2OQM
-	z0uNZ7w5UfspgIqpY3VShWYEA=
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=dp
+	RBLYTqmDoe9trbb6Yyxo3cOThtKAsSe+9d+C7fqSQ=; b=hKm0ZJGBn8cGIAGfgi
+	NOCZEdMhqUsrc3DgLYhKQ8UOFtWjV7e+58exjjFsXsWMH6jVQcLUgklknV+6QVx2
+	MuuOego2jSkHGNwV11LRTveQ0YxZ2ZD0GNjNNbFQxfeBpja3TTfXlOETMt1XJD0d
+	aZKtnTnzY4dS3QTdGuL5nzghU=
 Received: from shaos.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wDnr4S2WyprXtQWQw--.36138S2;
-	Tue, 22 Dec 2026 19:15:02 +0800 (CST)
+	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wB3VRHGWyprC8oMQg--.63098S2;
+	Tue, 22 Dec 2026 19:15:18 +0800 (CST)
 From: shaos <shawnq1@163.com>
-To: linux-fsdevel@vger.kernel.org,
-	linux-ext4@vger.kernel.org
+To: linux-ext4@vger.kernel.org
 Cc: Shawn Shao <shawnq1@163.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Christian Brauner <brauner@kernel.org>,
 	Theodore Ts'o <tytso@mit.edu>,
 	Andreas Dilger <adilger.kernel@dilger.ca>,
+	Baokun Li <libaokun@linux.alibaba.com>,
 	Jan Kara <jack@suse.cz>,
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
+	Ritesh Harjani <ritesh.list@gmail.com>,
+	Zhang Yi <yi.zhang@huawei.com>,
+	linux-fsdevel@vger.kernel.org,
 	Eric Biggers <ebiggers@kernel.org>,
-	fsverity@lists.linux.dev
-Subject: [PATCH v2 0/2] fs: verify holes in block-backed fs-verity reads
-Date: Tue, 22 Dec 2026 11:15:00 +0000
-Message-Id: <20261222111501.216609-1-shawnq1@163.com>
+	fsverity@lists.linux.dev,
+	stable@vger.kernel.org
+Subject: [PATCH v2 2/2] ext4: verify hole ranges in mpage reads
+Date: Tue, 22 Dec 2026 11:15:17 +0000
+Message-Id: <20261222111517.216640-1-shawnq1@163.com>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261222111501.216609-1-shawnq1@163.com>
+References: <20261222111501.216609-1-shawnq1@163.com>
 X-Mailing-List: fsverity@lists.linux.dev
 List-Id: <fsverity.lists.linux.dev>
 List-Post: <mailto:fsverity@lists.linux.dev>
@@ -67,31 +73,66 @@ List-Owner: <mailto:fsverity+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDnr4S2WyprXtQWQw--.36138S2
-X-Coremail-Antispam: 1Uf129KBjvdXoW7XF48Cw47Jw4fZFy5uw18AFb_yoWkJrcE9r
-	9YvrnFgr1rtFWxGw4UGrnxXrWfWFW3Gr13Ja1YqrnFyw18KrWfGanYyrn8ZryrKrs0kF98
-	Kw4qqFyruw12gjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7sRMfOzDUUUUU==
-X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC0Bdpd2sqW7fGLQAA3f
+X-CM-TRANSID:_____wB3VRHGWyprC8oMQg--.63098S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7AryrGFWrWF1xZr1rGrWrAFb_yoW8Zw1rpa
+	9Ygas3GFZ5W34xCws7XF1vvryrGa4rCr4UGF97Xw13ZFy3Xa18GasFga4Y9F4jqrZ7Xa4S
+	qrs8tFy7XF1UA3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0piNzVUUUUUU=
+X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbCzwdte2sqW8fW-QAA3o
 
 From: Shawn Shao <shawnq1@163.com>
 
-fs-verity requires filesystems to verify hole blocks. Two read paths can
-currently return zero-filled holes without verifying them: the generic
-synchronous hole-buffer path in block_read_full_folio(), and ext4's
-mapped-prefix fast path in ext4_mpage_readpages().
+ext4_mpage_readpages() zero-fills the suffix of a folio after finding a
+hole. When mapped data precedes the hole, the bio covers only the mapped
+prefix and the zero-filled suffix is not verified against the fs-verity
+Merkle tree. This affects ext4 when the filesystem block size is smaller
+than PAGE_SIZE (supported since v6.3), or when large folios are enabled
+(new in v6.19).
 
-This series verifies holes before completing the folio. The generic fix
-keeps the folio locked until all hole ranges have been checked; the ext4
-fast path submits any pending bio before synchronous verification.
+Submit a pending bio before synchronous verification, then verify the
+zero-filled suffix before completing the folio. This also keeps the
+all-hole case covered by the same range check.
 
-Eric, I split the fix by file and added the requested Fixes tags and
-stable Cc. I also prepared a generic/574 regression for tail-hole and
-interior-hole layouts as a separate xfstests patch.
+Fixes: db85d14dc5c5 ("ext4: allow verity with fs block size < PAGE_SIZE")
+Cc: stable@vger.kernel.org
+Signed-off-by: Shawn Shao <shawnq1@163.com>
+---
+Changes in v2:
+- Verify the exact hole range and submit the pending bio before the
+  synchronous verification.
 
-Tested: Full x86_64 KUnit-enabled bzImage build. Five-image QEMU run:
-clean and valid sparse files read successfully; tampered tail-hole and
-interior-hole files returned EIO; mapped-data corruption also returned
-EIO. The corresponding xfstests script passed bash -n; the xfstests
-harness itself was unavailable because this host has no loop device.
+Tested: Five-image x86_64 QEMU run with 1 KiB ext4 blocks. A tampered
+tail-hole read returned EIO; clean and valid sparse controls succeeded.
+
+ fs/ext4/readpage.c |   16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
+
+diff --git a/fs/ext4/readpage.c b/fs/ext4/readpage.c
+index c7b6cdb2e1243..06db84ceccd09 100644
+--- a/fs/ext4/readpage.c
++++ b/fs/ext4/readpage.c
+@@ -252,11 +252,19 @@ static int ext4_mpage_readpages(struct inode *inode, struct fsverity_info *vi,
+ 			}
+ 		}
+ 		if (first_hole != blocks_per_folio) {
+-			folio_zero_segment(folio, first_hole << blkbits,
+-					  folio_size(folio));
++			size_t hole_offset = (size_t)first_hole << blkbits;
++			size_t hole_len = folio_size(folio) - hole_offset;
++
++			/* Any bio below only covers mapped blocks. */
++			if (vi && bio) {
++				blk_crypto_submit_bio(bio);
++				bio = NULL;
++			}
++			folio_zero_range(folio, hole_offset, hole_len);
++			if (vi && !fsverity_verify_blocks(vi, folio, hole_len,
++							  hole_offset))
++				goto set_error_page;
+ 			if (first_hole == 0) {
+-				if (vi && !fsverity_verify_folio(vi, folio))
+-					goto set_error_page;
+ 				folio_end_read(folio, true);
+ 				continue;
+ 			}
 
