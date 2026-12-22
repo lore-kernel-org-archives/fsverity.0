@@ -1,53 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797909477;
-	b=jvbwzG0dEveoWm49hEMud+PUUn5f/uPJPsN4YfQPj/ZBZKB67zQYo/EkwKGzMHMt0zQ9
-	 Oc2us0+OyRh6sqr/EGJ1icaF6jEXotWCizjQB4U/wDv2fWHUz0qC6dJIsonXVyYcA70uu
-	 TMeyOU5dUPgPSxphxy+Qp27NOQu5c7OAI98dVC9HovzP4LbpDf0nQi5egLvMbHggZOvjk
-	 MOBxnuaRRyPfipA/D4HCrwQi+s4APgcbrINmyUgbZFJzIFjHjKUievmwXRLWlw9Htw8sQ
-	 MU4RRqH7KD2+IEKLxZeNdWNHceQ9Cp9wcj6aGmdBKpATnNlsnfr5y33KjM9ctUTFpGQ==
+	t=1797909478;
+	b=IeUcYdngmdoCK6wcWLFlQ3InEOAc+iDDSEkUkdoPmJ1vIjVDq9e+nCCwSPOF0oMOgcgd
+	 mjJBNWDe9rQ4L6u+0HWtukwNd0eDXRIyoYM0wq2lhYpgDHMlD9Nyl+aZHIsX9lC07wEW3
+	 009v8J1+5hZOqgLNQRNqOiNIKSdeb9eZOH8OV/GCGsXJ5TZYQSRYCZ+OGMe3D2gEOBEWa
+	 dn+19UdjrUTn63+4Bn0u3H4uZvdPaxiByG6ASwNGqP0/uHpHdr3EtNFCMjpKnp8QccDEy
+	 tZ4O9ISEduIkGt6TQxhj9GaygZL1XfbppEh3x9JPz5Fzs7822bIyq9qioRcFAyeZ5bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797909477;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797909478;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=IfY+dLgTKv+8pwUrW3ouEwOnfNmFF/g+Z9+287D3stw=;
-	b=0WUonRsypIjfKjvgbXHesM467pHpcN8S356FsxxXN8SZu/aFNP2KTrqxyi+YMd/MiRj3
-	 /loBjqlW0nv4baq4H/BYplJf3eVi2dxdnC+/SA89NOIaSkt0MzOUNH/Z+38OB8IMGYG3H
-	 0Prk1l9eG77pYNI929EvUVwBG6XQ6HvayoLKaFGXTst+Jper+3GpO80S4U/Fcx+8SwJGC
-	 j3Q0B/Y+dDRwKlLVF+R/NgnoY2/nOCBaRJeN4aVh8vmocCUlYv+GGI4JzfLeeQQALfaKK
-	 W8FqpTfbPTt9RjWgok/TR+SKiEHTGIS6cH09l581ZJ+f7+Y07+UtJURbiv+xc1okV6A==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=yTPc4GlFRXKynS4XH9DBHNMbHrJV5cCjDHfLLl7zoz4=;
+	b=R47Fd8xWz2gLISHtMTJartg5lsbxmflE4o4mzoMw5p8zZUnkPFhAlEY3plyrKkP0u4ue
+	 YZhrJWMXAs6IY3oQuCUr+zQcRnWvTv9MLoo077Figf39GzBMf7jxdGna/n/ucmrwJhMeJ
+	 13bnGIbjr/3JGxPzbZkqJusIhr0XxKRKYDM02NVMiVwpJgJ0JSSllFEP694r/7e8k4Da1
+	 vgbGcRHTuR2s5PH5o4kYQJkgsnhsz5EzpH7+LXoYCyIR555APfmqdG9sRAeMeBMWwp5g0
+	 G/2EEvoFviUsGCUfRaPSHKX4+OI8vRWZE2yXnMu5dhnWG6WG1PdEt7zDuX2WpgLJ2uQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vuq6av0Y;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VU9x7daS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D66C9606A6B3;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0E0060A261A;
 	Tue, 22 Dec 2026 03:17:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vuq6av0Y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 484A81F000DB;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VU9x7daS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92E5D1F000DA;
 	Tue, 22 Dec 2026 03:17:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797909477;
-	bh=IfY+dLgTKv+8pwUrW3ouEwOnfNmFF/g+Z9+287D3stw=;
-	h=From:To:Cc:Subject:Date;
-	b=Vuq6av0Ytey81hWDYgfZtqXe8rAIOfSeXKJobeLjjO9Ro9XUOx8LjgHUqloCU1iwH
-	 oeFYQkXFyPUr9Uogjk09V0IvisAS3eZg+efN/lx8pHVt42DKnCoMN1jc8UXjZ5bSkN
-	 i6HXiggD6k6tt0RVrQwOyeVj//4R1Ha3qmckz7lXOOoRyh//qZYn13W+7KY5Z0VgtW
-	 GNO8tvRO2shL5OKr0noruyOtBkbnTZUfB/RPuO/Ga3Om1VoXAq0ZmbfUgwt9STyOUr
-	 urf2dq96KxgshnRD4TjVypDa3RCFY/wkE0ODXqVWtL4/JM/R7uqMCfwsrhX6KYvkZz
-	 p0hhTyQDB8GXg==
+	bh=yTPc4GlFRXKynS4XH9DBHNMbHrJV5cCjDHfLLl7zoz4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=VU9x7daSLZlAXPoXtJueEXMFnK0xY7RDSxOYj5gZmplZBEe4BH5mGCtfPvhO2lA/o
+	 Uoz1Sf0f9rV/T3Bmn1pMzlzNl40ZS4ZrYs2QjB26Wxnx14380lTGA3OFEgzN0/VKiS
+	 PmEgReVfVzvqs3X+te25ap+ck6vQCNSlFWuCUJ7FsdsmyOlFnDaShOWTcn26GOByMo
+	 l0tDtGUqC8t9tKXRqSQGwWGtEhxuudiVsaCehzJwW7rlbxMvyPFDlhbdlxEnIS52CO
+	 vwfz0Suht/QWduKXlWPbPbeLRsy3vkGgJnHbtGMyXub3L9aHF/AlkOdxqnaD5hh9K+
+	 7rJDUGs9l6LVQ==
 From: Eric Biggers <ebiggers@kernel.org>
 To: stable@vger.kernel.org
 Cc: fsverity@lists.linux.dev,
 	linux-fsdevel@vger.kernel.org,
+	Max Kellermann <max.kellermann@ionos.com>,
+	Christian Brauner <brauner@kernel.org>,
 	Eric Biggers <ebiggers@kernel.org>
-Subject: [PATCH 6.6 0/2] Backport "fsverity: Hold inode lock while building the Merkle tree"
-Date: Mon, 21 Dec 2026 19:17:49 -0800
-Message-ID: <20261222031751.155245-1-ebiggers@kernel.org>
+Subject: [PATCH 6.6 1/2] include/linux/fs.h: add inode_lock_killable()
+Date: Mon, 21 Dec 2026 19:17:50 -0800
+Message-ID: <20261222031751.155245-2-ebiggers@kernel.org>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261222031751.155245-1-ebiggers@kernel.org>
+References: <20261222031751.155245-1-ebiggers@kernel.org>
 X-Mailing-List: fsverity@lists.linux.dev
 List-Id: <fsverity.lists.linux.dev>
 List-Post: <mailto:fsverity@lists.linux.dev>
@@ -59,24 +63,49 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This series backports "fsverity: Hold inode lock while building the
-Merkle tree" to 6.6.  To do so a bit more easily, it first cleanly
-cherry-picks "include/linux/fs.h: add inode_lock_killable()".
+From: Max Kellermann <max.kellermann@ionos.com>
 
-Eric Biggers (1):
-  fsverity: Hold inode lock while building the Merkle tree
+commit d8c5507cd140d9471472ece673e70250b957c595 upstream.
 
-Max Kellermann (1):
-  include/linux/fs.h: add inode_lock_killable()
+Prepare for making inode operations killable while they're waiting for
+the lock.
 
- Documentation/filesystems/fsverity.rst |  8 ++-
- fs/verity/enable.c                     | 80 ++++++++++++++++----------
- include/linux/fs.h                     | 10 ++++
- include/linux/fsverity.h               |  9 ++-
- 4 files changed, 69 insertions(+), 38 deletions(-)
+Signed-off-by: Max Kellermann <max.kellermann@ionos.com>
+Link: https://lore.kernel.org/20250513150327.1373061-1-max.kellermann@ionos.com
+Signed-off-by: Christian Brauner <brauner@kernel.org>
+Signed-off-by: Eric Biggers <ebiggers@kernel.org>
+---
+ include/linux/fs.h | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-
-base-commit: 92d8838b168bf8ed26c1ac4cc2704287f121cb75
+diff --git a/include/linux/fs.h b/include/linux/fs.h
+index 6c1628b4aa9ae..47517cedd9988 100644
+--- a/include/linux/fs.h
++++ b/include/linux/fs.h
+@@ -806,6 +806,11 @@ static inline void inode_lock(struct inode *inode)
+ 	down_write(&inode->i_rwsem);
+ }
+ 
++static inline __must_check int inode_lock_killable(struct inode *inode)
++{
++	return down_write_killable(&inode->i_rwsem);
++}
++
+ static inline void inode_unlock(struct inode *inode)
+ {
+ 	up_write(&inode->i_rwsem);
+@@ -816,6 +821,11 @@ static inline void inode_lock_shared(struct inode *inode)
+ 	down_read(&inode->i_rwsem);
+ }
+ 
++static inline __must_check int inode_lock_shared_killable(struct inode *inode)
++{
++	return down_read_killable(&inode->i_rwsem);
++}
++
+ static inline void inode_unlock_shared(struct inode *inode)
+ {
+ 	up_read(&inode->i_rwsem);
 -- 
 2.56.1
 
