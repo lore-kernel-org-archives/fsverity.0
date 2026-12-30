@@ -1,65 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798195168;
-	b=lmXiB8X+34bR7Aq+/MnJ1dnXA2B8g0fyuGGlfyqvWw/uUm5WdxOEUBYMjVnJ0Ibml+MG
-	 NW1sMG3qDp7HKRE5wMvdZAIZfQApIXZYUq9QJJfAjMUdH32gnQ22rcy5L/jaaXCkNlnfk
-	 +vtBLTD/rVS+7YX+mhpVLdNHfNuhbcryvgm4YUTWmBtsRhBtejlyUV6wn0iybZOf/DyJc
-	 KzFSjCTq5xUvAkAuyYya+K/jgoufKmYTitJtC6d2vHTZKpGPWTSHaHZvBiKEtdaUKMIXw
-	 pKFOGtzzEu7DR6VH6S8CMG0bjAYk9RxkpvRCoLV8ud/cZGqyUtYsUS3hQ58AnyvH7fg==
+	t=1798656563;
+	b=uvUYcXHjlGgQSZ2H8Mfdvj2h6hpCWe8Od+wKJFZoIbwo1ajlKkBeFzCDHGFha27tmRXi
+	 TGk0jhcMJ/9YbuPJxo92RFquzgdEivrf138JYTNineT9h7GssGULnj5HdT1l9X4BNuxJH
+	 ja/2gRBlMeNIu9KzHApbvyYeJ0OAdusTkJr6prYYs9x9W9QQer3uZRtEG415G44U0vrEm
+	 jJC+horvhnS4vzv4V3oRguQL9JS8d6baNVCBf/3/XPrBWaqMvd/BJk3/vOE/CvQJcZ25I
+	 Sp+OZ7FX5aNAZ6oJXKOl9BWSp6AQCigDKIcS9glUUSqbleb9hBsSScdaZPgz5fy1LgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798195168;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=5cgMxYaFhRfwhANl8l1natBWxPIUgWPh85Fg05r5fu4=;
-	b=EKIJ+OjUf5Q7m2gGQpN+Q3DN1rR2+fH4PigbWfsX47FA/CaFEPAkL+HL8r9O3oRwwxnK
-	 6ewM5f58zZt9rvhmoy0viYplulFWoQJ+HGHhxAxXaWdA8BEZws34z5fgPquePLZ0Vr8/p
-	 ANdjSKGIlV365IAhq+i7h9x96tWbiSjAjBEeV/dCMpfQuPiOy40gg6srZz2uFvjzckDwa
-	 by1RhblrWnabdOTpouhYLKZtVOvqN2yQj4oTGU66HeCMNCmSMqZimInal3KE/btzs5D/V
-	 qSVvezmnHaIoMsIsXnczJ4gBdYvTIt7PjjZmFAR4UF9AXO/YudoEa9eFMY8Jr8jYlfg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798656563;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=4HrDWiB7skJGDshWc7HVZx7lJdbsonGSxYfTfNt9PM0=;
+	b=Y5KVKdpdibJhvTUp5MhjJ4qDWdCHXwmSrlawWbsRYMb5GyERTDQUNHkV2VQAQTaMtC7Y
+	 dGvgKquB8XRH4nfsgqYE+xfN3UacVNGtfrdYbyMqA21M6VAtYa08UP0dI/+k3s3fgLI1e
+	 +/uh32FDLnKvC//CboYtYWbWITDCcdBMI25+aF6JTGXUOKN4yMLaOcQ8McENyoQpnCj9u
+	 SHobBGmte+n9YGD3oAVTYKYT6R3CqcaGKNKvc+73cd8vWnpsG2aGsbtGI/Gp/MUPapXvb
+	 DUzXfCOt3kEz82c+k9AGBE6n1jN0wLXhnVKdjrEvyjcRRYLlYlXx+8V/qG7y3Xhad/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Jfx0DGmM;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KE1jSPGL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B4F4606A31A
-	for <fsverity@lists.linux.dev>; Fri, 25 Dec 2026 10:39:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B4F4606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B837606A31F;
+	Wed, 30 Dec 2026 18:49:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Jfx0DGmM
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=5c
-	gMxYaFhRfwhANl8l1natBWxPIUgWPh85Fg05r5fu4=; b=Jfx0DGmMR3snSPgRhy
-	B5tNkJ/00NJBVTD6PdrYsXJzs/H3ErbCO2wGwDUGar3UkTVtaia9X2iTsTMBEa7d
-	HXCZ8cJ5T/m6B1R4CTPGZ1NY7ELKUNuMtesTzhisxkSe34iysUYHyOvo1SKzAjqT
-	kxy4ZVJzpxfB8XKnvG+UX1g3s=
-Received: from shaos.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wDnD0y+Ry5rz4N2SQ--.49301S2;
-	Fri, 25 Dec 2026 18:38:55 +0800 (CST)
-From: Shawn Shao <shawnq1@163.com>
-To: linux-fsdevel@vger.kernel.org,
-	linux-ext4@vger.kernel.org,
-	fsverity@lists.linux.dev
-Cc: ebiggers@kernel.org,
-	jack@suse.cz,
-	tytso@mit.edu,
-	adilger.kernel@dilger.ca,
-	libaokun@linux.alibaba.com,
-	ojaswin@linux.ibm.com,
-	ritesh.list@gmail.com,
-	yi.zhang@huawei.com,
-	viro@zeniv.linux.org.uk,
-	brauner@kernel.org
-Subject: [PATCH v4 0/2] fs: verify holes in block-backed fs-verity reads
-Date: Fri, 25 Dec 2026 10:38:54 +0000
-Message-Id: <20261225103854.2552691-1-shawnq1@163.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KE1jSPGL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF6761F000DA;
+	Wed, 30 Dec 2026 18:49:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798656563;
+	bh=4HrDWiB7skJGDshWc7HVZx7lJdbsonGSxYfTfNt9PM0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=KE1jSPGL9Oeg4ggNTZoy0i9qykALo27qBoVpoy1t/38kG+uSEZAjPfGgjRub19JEc
+	 wROpp5TJ4sDAoHnr6QzWByC1iRqnlZeRB/jyAm0tubuu3ww2ArNt7FpBzKKtjeszU6
+	 /iEOwU1pWDlJgiknkaILU0TsT0+PxLZu0QAXW596/qLTk5IoDLVZyMOOAMDDE0r6zf
+	 zEflEEk8ViCL9Pdibqe2X8d6g4IhDqLv4XmIat9TL892KT/vWc2dfp1kQ5yV5ClYj1
+	 yDsD7J2McGwu0Nb7pchuzO72aapCxt2FZSjgWNJwCn0cHjCnofU9PPrulD4Cxr1YjM
+	 7QffI+GhXcP4Q==
+Date: Wed, 30 Dec 2026 10:49:21 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: Shawn Shao <shawnq1@163.com>
+Cc: linux-fsdevel@vger.kernel.org, linux-ext4@vger.kernel.org,
+	fsverity@lists.linux.dev, jack@suse.cz, tytso@mit.edu,
+	adilger.kernel@dilger.ca, libaokun@linux.alibaba.com,
+	ojaswin@linux.ibm.com, ritesh.list@gmail.com, yi.zhang@huawei.com,
+	viro@zeniv.linux.org.uk, brauner@kernel.org
+Subject: Re: [PATCH v4 0/2] fs: verify holes in block-backed fs-verity reads
+Message-ID: <20261230184921.GB2498@sol>
+References: <20261225103854.2552691-1-shawnq1@163.com>
 X-Mailing-List: fsverity@lists.linux.dev
 List-Id: <fsverity.lists.linux.dev>
 List-Post: <mailto:fsverity@lists.linux.dev>
@@ -69,23 +59,25 @@ List-Unsubscribe: <mailto:fsverity+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:fsverity+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDnD0y+Ry5rz4N2SQ--.49301S2
-X-Coremail-Antispam: 1Uf129KBjvdXoWrWry8Kw1rurWxWry3XFy8uFg_yoWxArb_u3
-	93A3ZFvF4fJFsrGFsrAws0qrWrtayjg3Wv9390qr13C3y2yr4rZ3Z0yF1jvw18Jw4F9a93
-	G3Z0va1vyw1avjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7IU8AgA7UUUUU==
-X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC8R9ndWsuR79RaAAA34
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261225103854.2552691-1-shawnq1@163.com>
 
-Block-backed fs-verity reads must verify zero-filled holes against the
-Merkle tree. The generic block_read_full_folio() hole path and ext4's
-mapped-prefix path can otherwise return in-file holes without verification.
+On Fri, Dec 25, 2026 at 10:38:54AM +0000, Shawn Shao wrote:
+> Block-backed fs-verity reads must verify zero-filled holes against the
+> Merkle tree. The generic block_read_full_folio() hole path and ext4's
+> mapped-prefix path can otherwise return in-file holes without verification.
+> 
+> Patch 1 is unchanged from v3 and carries Eric Biggers' Reviewed-by. Patch 2
+> clarifies the partial-folio cases and the EOF rule in its commit message.
+> 
+> Tested: x86_64 defconfig-derived full bzImage build with CONFIG_FS_VERITY=y.
+> xfstests generic/574 passed all 1 tests on ext4 in QEMU. The earlier v3 QEMU
+> run also covered clean and valid sparse controls plus tampered tail and
+> interior holes with the same code diff.
 
-Patch 1 is unchanged from v3 and carries Eric Biggers' Reviewed-by. Patch 2
-clarifies the partial-folio cases and the EOF rule in its commit message.
+Next time please send the patches in reply to the cover letter and not
+in separate threads.  'git format-patch --cover-letter' and
+'git send-email' do it right.
 
-Tested: x86_64 defconfig-derived full bzImage build with CONFIG_FS_VERITY=y.
-xfstests generic/574 passed all 1 tests on ext4 in QEMU. The earlier v3 QEMU
-run also covered clean and valid sparse controls plus tampered tail and
-interior holes with the same code diff.
-
+- Eric
